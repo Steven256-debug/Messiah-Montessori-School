@@ -1,17 +1,26 @@
+"use client";
+
 import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { Menu } from 'lucide-react';
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/90 backdrop-blur-md border-b border-foreground/5">
+    <motion.header 
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className="sticky top-0 z-50 w-full bg-white/70 backdrop-blur-xl border-b border-white/50 shadow-sm"
+    >
       <div className="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          {/* Text-based logo for now */}
-          <span className="font-serif text-xl md:text-2xl font-bold text-primary">
+        <Link href="/" className="flex items-center gap-3 group">
+          <img src="/logo.png" alt="Messiah Montessori Logo" width={48} height={48} className="h-12 w-auto shrink-0 object-contain mix-blend-multiply group-hover:scale-105 transition-transform" />
+          <span className="font-serif text-xl md:text-2xl font-bold text-primary group-hover:text-primary/80 transition-colors">
             Messiah Montessori
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8 font-medium text-foreground/80">
+        <nav className="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide text-foreground/80">
           <Link href="/our-story" className="hover:text-primary transition-colors">Our Story</Link>
           <Link href="/programs" className="hover:text-primary transition-colors">Programs</Link>
           <Link href="/admissions" className="hover:text-primary transition-colors">Admissions</Link>
@@ -22,16 +31,15 @@ export function Header() {
         <div className="flex items-center gap-4">
           <Link 
             href="/contact#tour"
-            className="hidden md:inline-flex bg-accent text-white px-6 py-2.5 rounded-full font-medium hover:bg-accent/90 transition-colors"
+            className="hidden md:inline-flex bg-accent text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-accent/90 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-accent/20"
           >
             Book a Tour
           </Link>
-          {/* Mobile Menu Button placeholder */}
-          <button className="md:hidden p-2 text-foreground" aria-label="Menu">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <button className="md:hidden p-2 text-foreground hover:text-primary transition-colors" aria-label="Menu">
+            <Menu className="w-6 h-6" />
           </button>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

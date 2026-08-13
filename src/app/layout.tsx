@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Outfit, Playfair_Display } from "next/font/google";
+import { Quicksand, Lora } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { BackgroundBlobs } from "@/components/ui/BackgroundBlobs";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-sans",
+const quicksand = Quicksand({
   subsets: ["latin"],
+  variable: "--font-sans",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-serif",
+const lora = Lora({
   subsets: ["latin"],
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +27,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${playfair.variable} font-sans antialiased min-h-screen flex flex-col`}>
+      <body className={`${quicksand.variable} ${lora.variable} font-sans antialiased min-h-screen flex flex-col relative`}>
+        <BackgroundBlobs />
         <Header />
         <main className="flex-1">
           {children}
