@@ -36,10 +36,11 @@ export default function Home() {
           <FadeIn delay={0.2}>
             <Card 
               title="State-of-the-Art Facilities" 
-              description="Our campus features well-equipped classrooms, a modern computer lab, a comprehensive library, and a spacious play field."
-              image="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop"
+              description="Our campus features well-equipped classrooms, a modern computer lab, a comprehensive library, a spacious play field, and a swimming pool."
+              image="/school-pool.jpg.jpeg"
             >
-              <div className="mt-4 flex gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Swimming Pool</span>
                 <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Computer Lab</span>
                 <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Library</span>
               </div>
