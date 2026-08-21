@@ -54,12 +54,9 @@ export default function News() {
                 <h2 className="text-3xl font-serif text-primary mb-4 group-hover:text-accent transition-colors">
                   <Link href={article.slug}>{article.title}</Link>
                 </h2>
-                <p className="text-foreground/70 text-lg font-light leading-relaxed mb-6">
+                <p className="text-foreground/70 text-lg font-light leading-relaxed">
                   {article.excerpt}
                 </p>
-                <Link href={article.slug} className="inline-flex items-center text-primary font-medium hover:text-accent transition-colors">
-                  Read Article <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
               </article>
             </FadeIn>
           ))}
