@@ -2,6 +2,12 @@ import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Journal & News | Messiah Montessori School",
+  description: "Insights into the Montessori philosophy and updates from the Messiah Montessori School community.",
+};
 
 export default function News() {
   const articles = [

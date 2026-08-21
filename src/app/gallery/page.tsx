@@ -1,5 +1,11 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Gallery | Messiah Montessori School",
+  description: "A visual exploration of the prepared environments and the joy of self-directed work at Messiah Montessori School.",
+};
 
 export default function Gallery() {
   const images = [

@@ -2,6 +2,12 @@ import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Admissions | Messiah Montessori School",
+  description: "Learn about the enrollment journey at Messiah Montessori School in Manso-Antoakrom, from scheduling a tour to submitting an application.",
+};
 
 export default function Admissions() {
   return (

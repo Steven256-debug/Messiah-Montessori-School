@@ -1,5 +1,11 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Guides | Messiah Montessori School",
+  description: "Meet the highly trained professionals and Montessori guides dedicated to observing and serving your child.",
+};
 
 export default function Staff() {
   const staffMembers = [

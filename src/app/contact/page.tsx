@@ -1,8 +1,57 @@
+"use client";
+
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { MapPin, Phone, Clock } from "lucide-react";
+import { useState } from "react";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "Schedule an Observation/Tour",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message");
+      }
+
+      setSubmitStatus("success");
+      setFormData({ name: "", email: "", subject: "Schedule an Observation/Tour", message: "" });
+    } catch (error: any) {
+      setSubmitStatus("error");
+      setErrorMessage(error.message || "An unexpected error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Hero 
@@ -63,20 +112,32 @@ export default function Contact() {
               <h3 className="text-3xl font-serif text-primary mb-2">Send a Message</h3>
               <p className="text-stone-500 mb-8 font-light">Fill out the form below and we will get back to you shortly.</p>
               
-              <form className="space-y-6">
+              {submitStatus === "success" && (
+                <div className="mb-6 p-4 bg-green-50 text-green-700 rounded-xl border border-green-200">
+                  Thank you! Your message has been sent successfully. We will get back to you soon.
+                </div>
+              )}
+
+              {submitStatus === "error" && (
+                <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">
+                  {errorMessage}
+                </div>
+              )}
+
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium text-primary mb-2">Full Name</label>
-                    <input type="text" id="name" className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="Jane Doe" />
+                    <input type="text" id="name" required value={formData.name} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="Jane Doe" />
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-primary mb-2">Email Address</label>
-                    <input type="email" id="email" className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="jane@example.com" />
+                    <input type="email" id="email" required value={formData.email} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="jane@example.com" />
                   </div>
                 </div>
                 <div>
                   <label htmlFor="subject" className="block text-sm font-medium text-primary mb-2">Inquiry Type</label>
-                  <select id="subject" className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all text-stone-700">
+                  <select id="subject" value={formData.subject} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all text-stone-700">
                     <option>Schedule an Observation/Tour</option>
                     <option>Admissions Question</option>
                     <option>General Inquiry</option>
@@ -84,10 +145,10 @@ export default function Contact() {
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-medium text-primary mb-2">Message</label>
-                  <textarea id="message" rows={5} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all resize-none" placeholder="How can we assist you?"></textarea>
+                  <textarea id="message" required rows={5} value={formData.message} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all resize-none" placeholder="How can we assist you?"></textarea>
                 </div>
-                <button type="button" className="w-full bg-primary text-white font-medium py-4 rounded-xl hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-lg">
-                  Submit Request
+                <button type="submit" disabled={isSubmitting} className="w-full bg-primary text-white font-medium py-4 rounded-xl hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-lg disabled:opacity-70 disabled:cursor-not-allowed">
+                  {isSubmitting ? "Sending..." : "Submit Request"}
                 </button>
               </form>
             </div>

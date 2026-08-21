@@ -1,6 +1,12 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2, Music, Calculator } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Programs & Facilities | Messiah Montessori School",
+  description: "Explore our comprehensive programs spanning Creche, Nursery, Primary, and JHS, along with our specialized lessons and facilities.",
+};
 
 export default function Programs() {
   return (

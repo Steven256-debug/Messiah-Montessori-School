@@ -1,6 +1,12 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "The Montessori Method | Messiah Montessori School",
+  description: "Discover the scientifically grounded approach that values the human spirit and the development of the whole child.",
+};
 
 export default function MontessoriMethod() {
   const principles = [

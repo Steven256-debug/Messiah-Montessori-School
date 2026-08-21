@@ -1,5 +1,11 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Story | Messiah Montessori School",
+  description: "Learn about our vision, mission, and commitment to empowering learners to discover their God-given talents.",
+};
 
 export default function OurStory() {
   return (
