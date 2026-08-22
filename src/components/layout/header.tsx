@@ -34,7 +34,7 @@ export function Header() {
             alt="Messiah Montessori Logo" 
             width={48} 
             height={48} 
-            className={`h-12 w-auto shrink-0 object-contain transition-transform group-hover:scale-105 ${isSolid ? 'mix-blend-multiply' : 'brightness-0 invert'}`} 
+            className="h-12 w-auto shrink-0 object-contain transition-transform group-hover:scale-105 rounded-full bg-white shadow-sm" 
           />
           <span className={`font-serif text-xl md:text-2xl font-bold transition-colors ${isSolid ? 'text-primary group-hover:text-primary/80' : 'text-white group-hover:text-white/80'}`}>
             Messiah Montessori

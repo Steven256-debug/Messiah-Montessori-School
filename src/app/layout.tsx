@@ -20,6 +20,9 @@ export const metadata: Metadata = {
   description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
 };
 
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,6 +36,8 @@ export default function RootLayout({
         <main className="flex-1">
           {children}
         </main>
+        <WhatsAppButton />
+        <ScrollToTop />
         <Footer />
       </body>
     </html>

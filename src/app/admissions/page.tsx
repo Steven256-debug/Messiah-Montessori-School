@@ -15,7 +15,7 @@ export default function Admissions() {
       <Hero 
         title="Admissions" 
         subtitle="A thoughtful process for welcoming families into our community."
-        imageUrl="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_classroom_3.jpg"
       />
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto prose prose-stone lg:prose-xl prose-headings:font-serif prose-headings:text-primary">

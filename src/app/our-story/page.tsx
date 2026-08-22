@@ -13,7 +13,7 @@ export default function OurStory() {
       <Hero 
         title="Who We Are" 
         subtitle="Messiah Montessori School (MMS) - Nyame mma"
-        imageUrl="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_mural_2.jpg"
       />
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto prose prose-stone lg:prose-xl prose-headings:font-serif prose-headings:text-primary">
@@ -26,9 +26,16 @@ export default function OurStory() {
         
         <FadeIn delay={0.2}>
           <h3 className="mt-16 text-3xl">Our Mission</h3>
-          <p className="text-xl text-foreground/80 font-light leading-relaxed">
+          <p className="text-xl text-foreground/80 font-light leading-relaxed mb-16">
             To train and develop learners to gain knowledge, moral values and God fearing in order to discover and fulfill their purpose in the global world without perception of limit.
           </p>
+        </FadeIn>
+
+        <FadeIn delay={0.25} className="not-prose my-16">
+          <div className="w-full aspect-[21/9] rounded-2xl overflow-hidden shadow-lg relative">
+            <img src="/gallery/school_fountain_new.jpg" alt="Students by the fountain" className="w-full h-full object-cover object-center" />
+            <div className="absolute inset-0 bg-primary/10"></div>
+          </div>
         </FadeIn>
 
         <FadeIn delay={0.3}>

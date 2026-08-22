@@ -22,7 +22,7 @@ export default function MontessoriMethod() {
       <Hero 
         title="The Montessori Method" 
         subtitle="A scientifically grounded approach that values the human spirit and the development of the whole child."
-        imageUrl="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_classroom_3.jpg"
       />
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">

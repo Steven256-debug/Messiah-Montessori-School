@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import Card from "@/components/ui/Card";
 import { FadeIn } from "@/components/ui/FadeIn";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Users, BookOpen, GraduationCap, Trophy } from "lucide-react";
 
 export default function Home() {
   return (
@@ -10,7 +10,7 @@ export default function Home() {
       <Hero 
         title="Welcome to Messiah Montessori School" 
         subtitle="Empowering learners to discover their God-given talents and fulfill their purpose in the global world."
-        imageUrl="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_group_4.jpg"
       />
       
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
@@ -21,12 +21,44 @@ export default function Home() {
           </p>
         </FadeIn>
 
+        {/* Stats Section */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 border-y border-stone-200 py-12">
+          <FadeIn delay={0.1} className="text-center">
+            <div className="mx-auto w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <Users className="w-6 h-6" />
+            </div>
+            <h3 className="text-4xl font-bold font-serif text-primary mb-2">200+</h3>
+            <p className="text-stone-500 font-medium">Happy Students</p>
+          </FadeIn>
+          <FadeIn delay={0.2} className="text-center">
+            <div className="mx-auto w-12 h-12 bg-accent/10 text-accent rounded-full flex items-center justify-center mb-4">
+              <BookOpen className="w-6 h-6" />
+            </div>
+            <h3 className="text-4xl font-bold font-serif text-accent mb-2">4</h3>
+            <p className="text-stone-500 font-medium">Academic Levels</p>
+          </FadeIn>
+          <FadeIn delay={0.3} className="text-center">
+            <div className="mx-auto w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <h3 className="text-4xl font-bold font-serif text-primary mb-2">25+</h3>
+            <p className="text-stone-500 font-medium">Expert Guides</p>
+          </FadeIn>
+          <FadeIn delay={0.4} className="text-center">
+            <div className="mx-auto w-12 h-12 bg-accent/10 text-accent rounded-full flex items-center justify-center mb-4">
+              <Trophy className="w-6 h-6" />
+            </div>
+            <h3 className="text-4xl font-bold font-serif text-accent mb-2">100%</h3>
+            <p className="text-stone-500 font-medium">Commitment</p>
+          </FadeIn>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <FadeIn delay={0.1}>
             <Card 
               title="Comprehensive Programs" 
               description="We offer highly conducive learning environments across Creche, Nursery, Primary, and JHS, with both Day and Boarding options."
-              image="https://images.unsplash.com/photo-1576669801775-ff43c5bc079a?q=80&w=800&auto=format&fit=crop"
+              image="/gallery/school_fountain_side_5.jpg"
             >
               <Link href="/programs" className="group flex items-center text-accent font-medium mt-4">
                 Explore Programs <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -35,14 +67,15 @@ export default function Home() {
           </FadeIn>
           <FadeIn delay={0.2}>
             <Card 
-              title="State-of-the-Art Facilities" 
-              description="Our campus features well-equipped classrooms, a modern computer lab, a comprehensive library, a spacious play field, and a swimming pool."
-              image="/school-pool.jpg.jpeg"
+              title="State-of-the-Art Facilities & Transport" 
+              description="Our campus features well-equipped classrooms, a modern computer lab, a spacious play field, a swimming pool, and a reliable school bus fleet ensuring safe transportation for our students across the community."
+              image="/gallery/school_bus_new.jpg"
             >
               <div className="mt-4 flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">School Bus</span>
                 <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Swimming Pool</span>
                 <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Computer Lab</span>
-                <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Library</span>
+                <span className="px-3 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium">Play Field</span>
               </div>
             </Card>
           </FadeIn>
@@ -50,13 +83,31 @@ export default function Home() {
             <Card 
               title="Admissions in Progress" 
               description="Join our Co-Educational community. Bus services are available. Let us help your child discover their boundless potential."
-              image="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?q=80&w=800&auto=format&fit=crop"
+              image="/gallery/school_mural_2.jpg"
             >
               <Link href="/admissions" className="group flex items-center text-accent font-medium mt-4">
                 Admissions Process <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Card>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* Photo Mosaic Section */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 auto-rows-[300px] md:auto-rows-[450px]">
+          <div className="relative rounded-3xl overflow-hidden group shadow-sm">
+            <img src="/gallery/school_classroom_3.jpg" alt="Classroom" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+              <span className="text-white font-serif text-2xl">Engaging Classrooms</span>
+            </div>
+          </div>
+          <div className="relative rounded-3xl overflow-hidden group shadow-sm">
+            <img src="/gallery/school_group_4.jpg" alt="Students" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 object-[center_30%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
+              <span className="text-white font-serif text-2xl">Vibrant Community</span>
+            </div>
+          </div>
         </div>
       </section>
 

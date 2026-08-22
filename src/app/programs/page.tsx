@@ -14,7 +14,7 @@ export default function Programs() {
       <Hero 
         title="Our Programs & Facilities" 
         subtitle="Admissions are currently in progress for all levels."
-        imageUrl="https://images.unsplash.com/photo-1576669801775-ff43c5bc079a?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_classroom_3.jpg"
       />
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
@@ -25,23 +25,31 @@ export default function Programs() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
           <FadeIn delay={0.1}>
-            <div className="bg-[#f0f4f8] rounded-2xl p-8 text-center border-b-4 border-primary shadow-sm">
-              <h3 className="text-2xl font-bold text-primary">Creche</h3>
+            <div className="bg-[#f0f4f8] rounded-2xl p-8 text-center border-b-4 border-primary shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-primary mb-2">Creche</h3>
+              <p className="text-sm font-medium text-stone-500 mb-4">Ages 6 months - 3 years</p>
+              <p className="text-foreground/70 font-light text-sm">A nurturing and safe environment focused on sensory exploration, motor skills, and early language development.</p>
             </div>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <div className="bg-[#e6f4ea] rounded-2xl p-8 text-center border-b-4 border-green-600 shadow-sm">
-              <h3 className="text-2xl font-bold text-green-700">Nursery</h3>
+            <div className="bg-[#e6f4ea] rounded-2xl p-8 text-center border-b-4 border-green-600 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-green-700 mb-2">Nursery</h3>
+              <p className="text-sm font-medium text-stone-500 mb-4">Ages 3 - 5 years</p>
+              <p className="text-foreground/70 font-light text-sm">Fostering independence and foundational skills in practical life, sensorial, language, and mathematics.</p>
             </div>
           </FadeIn>
           <FadeIn delay={0.3}>
-            <div className="bg-[#fef3c7] rounded-2xl p-8 text-center border-b-4 border-yellow-500 shadow-sm">
-              <h3 className="text-2xl font-bold text-yellow-700">Primary</h3>
+            <div className="bg-[#fef3c7] rounded-2xl p-8 text-center border-b-4 border-yellow-500 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-yellow-700 mb-2">Primary</h3>
+              <p className="text-sm font-medium text-stone-500 mb-4">Ages 6 - 11 years</p>
+              <p className="text-foreground/70 font-light text-sm">Empowering students through project-based learning, critical thinking, and a robust core curriculum.</p>
             </div>
           </FadeIn>
           <FadeIn delay={0.4}>
-            <div className="bg-[#e0f2fe] rounded-2xl p-8 text-center border-b-4 border-blue-500 shadow-sm">
-              <h3 className="text-2xl font-bold text-blue-700">JHS</h3>
+            <div className="bg-[#e0f2fe] rounded-2xl p-8 text-center border-b-4 border-blue-500 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-blue-700 mb-2">JHS</h3>
+              <p className="text-sm font-medium text-stone-500 mb-4">Ages 12 - 15 years</p>
+              <p className="text-foreground/70 font-light text-sm">Preparing adolescents for the future with advanced studies, leadership opportunities, and character development.</p>
             </div>
           </FadeIn>
         </div>
@@ -78,24 +86,28 @@ export default function Programs() {
 
           <FadeIn direction="right" delay={0.2}>
             <h3 className="text-3xl font-serif text-primary mb-8">Our Facilities & Features</h3>
-            <ul className="space-y-4">
-              {[
-                "Day and Boarding available",
-                "Co-Educational environment",
-                "Highly qualified and experienced teachers",
-                "Conducive learning environments",
-                "Well-equipped classrooms",
-                "Well-equipped computer lab",
-                "Well-equipped Library",
-                "Spacious play field",
-                "Bus service available"
-              ].map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-green-600 shrink-0" />
-                  <span className="text-lg text-foreground/80 font-light">{feature}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="space-y-8">
+              <div className="rounded-xl overflow-hidden shadow-md aspect-video mb-8">
+                <img src="/gallery/swimming_pool.jpg" alt="Swimming Pool Facility" className="w-full h-full object-cover" />
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {[
+                  "Day and Boarding available",
+                  "Co-Educational environment",
+                  "Highly qualified and experienced teachers",
+                  "Conducive learning environments",
+                  "Well-equipped classrooms",
+                  "Well-equipped computer lab",
+                  "Spacious play field",
+                  "Bus service available"
+                ].map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
+                    <span className="text-foreground/80 font-light">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </FadeIn>
         </div>
       </main>

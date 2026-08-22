@@ -2,7 +2,7 @@
 
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { MapPin, Phone, Clock } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 export default function Contact() {
@@ -57,7 +57,7 @@ export default function Contact() {
       <Hero 
         title="Contact Us" 
         subtitle="We look forward to connecting with your family."
-        imageUrl="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=2000&auto=format&fit=crop"
+        imageUrl="/gallery/school_fountain_new.jpg"
       />
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
@@ -89,6 +89,9 @@ export default function Contact() {
                   <p className="mt-1">
                     <a href="tel:0243763525" className="block text-foreground/70 hover:text-accent transition-colors">024 376 352 5</a>
                     <a href="tel:0552675206" className="block text-foreground/70 hover:text-accent transition-colors mt-1">055 267 520 6</a>
+                    <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="inline-flex items-center mt-3 text-accent hover:text-primary transition-colors font-medium text-sm">
+                      <MessageCircle className="w-4 h-4 mr-1.5" /> Message on WhatsApp
+                    </a>
                   </p>
                 </div>
               </div>
