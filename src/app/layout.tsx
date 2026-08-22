@@ -3,6 +3,7 @@ import { Quicksand, Lora } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BackgroundBlobs } from "@/components/ui/BackgroundBlobs";
+import { Toaster } from "sonner";
 import "./globals.css";
 
 const quicksand = Quicksand({
@@ -65,6 +66,7 @@ export default function RootLayout({
         <WhatsAppButton />
         <ScrollToTop />
         <Footer />
+        <Toaster position="bottom-right" toastOptions={{ style: { background: 'white', color: '#1a1a1a', border: '1px solid #f5f5f4' } }} />
       </body>
     </html>
   );
