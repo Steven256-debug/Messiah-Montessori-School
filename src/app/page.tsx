@@ -14,7 +14,7 @@ export default function Home() {
         imageUrl="/gallery/school_group_4.jpg"
       />
       
-      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
         <FadeIn className="text-center mb-20 max-w-4xl mx-auto">
           <h2 className="text-4xl font-serif text-primary mb-6">Our Mission</h2>
           <p className="text-xl text-foreground/80 font-light leading-relaxed">
@@ -23,7 +23,7 @@ export default function Home() {
         </FadeIn>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 border-y border-stone-200 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 border-y border-stone-200 py-12">
           <FadeIn delay={0.1} className="text-center">
             <div className="mx-auto w-12 h-12 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4">
               <Users className="w-6 h-6" />
@@ -55,8 +55,9 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <FadeIn delay={0.1}>
+          <FadeIn delay={0.1} className="h-full">
             <Card 
+              className="h-full flex flex-col"
               title="Comprehensive Programs" 
               description="We offer highly conducive learning environments across Creche, Nursery, Primary, and JHS, with both Day and Boarding options."
               image="/gallery/school_fountain_side_5.jpg"
@@ -66,8 +67,9 @@ export default function Home() {
               </Link>
             </Card>
           </FadeIn>
-          <FadeIn delay={0.2}>
+          <FadeIn delay={0.2} className="h-full">
             <Card 
+              className="h-full flex flex-col"
               title="State-of-the-Art Facilities & Transport" 
               description="Our campus features well-equipped classrooms, a modern computer lab, a spacious play field, a swimming pool, and a reliable school bus fleet ensuring safe transportation for our students across the community."
               image="/gallery/school_bus_new.jpg"
@@ -80,8 +82,9 @@ export default function Home() {
               </div>
             </Card>
           </FadeIn>
-          <FadeIn delay={0.3}>
+          <FadeIn delay={0.3} className="h-full">
             <Card 
+              className="h-full flex flex-col"
               title="Admissions in Progress" 
               description="Join our Co-Educational community. Bus services are available. Let us help your child discover their boundless potential."
               image="/gallery/school_mural_2.jpg"
@@ -95,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* Photo Mosaic Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
+      <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 auto-rows-[300px] md:auto-rows-[450px]">
           <div className="relative rounded-3xl overflow-hidden group shadow-sm">
             <Image src="/gallery/school_classroom_3.jpg" alt="Classroom" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
