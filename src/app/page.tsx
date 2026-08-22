@@ -14,7 +14,7 @@ export default function Home() {
         imageUrl="/gallery/school_group_4.jpg"
       />
       
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <FadeIn className="text-center mb-20 max-w-4xl mx-auto">
           <h2 className="text-4xl font-serif text-primary mb-6">Our Mission</h2>
           <p className="text-xl text-foreground/80 font-light leading-relaxed">
