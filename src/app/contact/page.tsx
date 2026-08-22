@@ -44,9 +44,9 @@ export default function Contact() {
 
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "Schedule an Observation/Tour", message: "" });
-    } catch (error: any) {
+    } catch (error) {
       setSubmitStatus("error");
-      setErrorMessage(error.message || "An unexpected error occurred.");
+      setErrorMessage(error instanceof Error ? error.message : "An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
     }

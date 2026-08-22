@@ -11,7 +11,7 @@ jest.mock('resend', () => {
   return { Resend: jest.fn(() => mResend) };
 });
 
-const createRequest = (body: any, headers = new Headers()) => {
+const createRequest = (body: Record<string, unknown> | string, headers = new Headers()) => {
   return new Request('http://localhost/api/contact', {
     method: 'POST',
     headers,
@@ -20,7 +20,7 @@ const createRequest = (body: any, headers = new Headers()) => {
 };
 
 describe('POST /api/contact', () => {
-  let resendMock: any;
+  let resendMock: { emails: { send: jest.Mock } };
 
   beforeEach(() => {
     jest.clearAllMocks();
