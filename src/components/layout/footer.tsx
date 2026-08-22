@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail } from "lucide-react";
 import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
@@ -9,9 +10,9 @@ export function Footer() {
         
         <div className="md:col-span-2">
           <div className="flex items-center gap-5 mb-6">
-            <div className="bg-white rounded-2xl p-1.5 shadow-xl shrink-0 flex items-center justify-center">
-              <img src="/logo.png" alt="Messiah Montessori Logo" width={88} height={88} className="h-20 w-auto object-contain" />
-            </div>
+            <Link href="/" className="bg-white rounded-2xl p-1.5 shadow-xl shrink-0 flex items-center justify-center relative w-20 h-20">
+              <Image src="/logo.png" alt="Messiah Montessori Logo" fill className="object-contain" />
+            </Link>
             <div>
               <h3 className="font-serif text-2xl md:text-3xl text-white mb-1">Messiah Montessori</h3>
               <p className="text-accent font-medium italic text-lg">&quot;Nyame mma&quot;</p>

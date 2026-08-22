@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 
 interface HeroProps {
   title: string;
@@ -16,10 +17,13 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
     <div ref={ref} className="relative bg-primary py-32 sm:py-48 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-center overflow-hidden min-h-[70vh]">
       {imageUrl ? (
         <motion.div className="absolute inset-0 z-0 origin-top">
-          <img 
+          <Image 
             className="w-full h-full object-cover opacity-40 transform-gpu" 
             src={imageUrl} 
             alt="Hero Background" 
+            fill
+            priority
+            quality={90}
           />
           <div className="absolute inset-0 bg-primary mix-blend-multiply opacity-80" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-95" />

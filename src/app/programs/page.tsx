@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2, Music, Calculator } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Programs & Facilities | Messiah Montessori School",
@@ -87,8 +88,8 @@ export default function Programs() {
           <FadeIn direction="right" delay={0.2}>
             <h3 className="text-3xl font-serif text-primary mb-8">Our Facilities & Features</h3>
             <div className="space-y-8">
-              <div className="rounded-xl overflow-hidden shadow-md aspect-video mb-8">
-                <img src="/gallery/swimming_pool.jpg" alt="Swimming Pool Facility" className="w-full h-full object-cover" />
+              <div className="relative h-64 overflow-hidden rounded-xl shadow-md mb-8">
+                <Image src="/gallery/swimming_pool.jpg" alt="Swimming Pool Facility" fill className="object-cover" />
               </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {[

@@ -16,8 +16,34 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Messiah Montessori School",
-  description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.messiahmontessori.com'),
+  title: {
+    default: "Messiah Montessori School | Manso-Antoakrom",
+    template: "%s | Messiah Montessori School"
+  },
+  description: "A premium, faith-based Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS education.",
+  openGraph: {
+    title: "Messiah Montessori School | Manso-Antoakrom",
+    description: "A premium, faith-based Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS education.",
+    url: "/",
+    siteName: "Messiah Montessori School",
+    locale: "en_GH",
+    type: "website",
+    images: [
+      {
+        url: "/gallery/school_fountain_new.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Messiah Montessori School Campus",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Messiah Montessori School",
+    description: "Empowering learners to discover their God-given talents and fulfill their purpose.",
+    images: ["/gallery/school_fountain_new.jpg"],
+  },
 };
 
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";

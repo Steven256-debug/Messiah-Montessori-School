@@ -3,6 +3,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { newsArticles } from "@/lib/news";
 
 export const metadata: Metadata = {
@@ -26,10 +27,11 @@ export default function News() {
               <article className="group bg-white rounded-2xl shadow-[0_2px_20px_-10px_rgba(0,0,0,0.05)] border border-stone-100 hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden flex flex-col md:flex-row">
                 {article.image && (
                   <div className="md:w-1/3 aspect-video md:aspect-auto relative overflow-hidden bg-stone-100 shrink-0">
-                    <img 
+                    <Image 
                       src={article.image} 
                       alt={article.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
                     />
                   </div>
                 )}

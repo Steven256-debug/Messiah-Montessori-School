@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import Image from 'next/image';
 
 export function Header() {
   const { scrollY } = useScroll();
@@ -29,7 +30,7 @@ export function Header() {
     >
       <div className="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3 group z-50" onClick={() => setIsMobileMenuOpen(false)}>
-          <img 
+          <Image 
             src="/logo.png" 
             alt="Messiah Montessori Logo" 
             width={48} 
