@@ -23,7 +23,6 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
             alt="Hero Background" 
             fill
             priority
-            quality={90}
           />
           <div className="absolute inset-0 bg-primary mix-blend-multiply opacity-80" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-95" />
