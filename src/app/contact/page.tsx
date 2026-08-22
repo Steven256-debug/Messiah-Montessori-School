@@ -114,7 +114,7 @@ export default function Contact() {
                 <div>
                   <h3 className="font-bold text-primary text-lg">Social Media</h3>
                   <div className="mt-2 flex flex-col gap-2">
-                    <a href="https://www.facebook.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
+                    <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
                       <FacebookIcon className="w-4 h-4 mr-2" /> Messiah Montessori School
                     </a>
                     <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">

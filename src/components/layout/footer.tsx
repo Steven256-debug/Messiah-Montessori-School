@@ -45,7 +45,7 @@ export function Footer() {
               <a href="tel:0552675206" className="block hover:text-accent transition-colors mt-1">055 267 520 6</a>
             </p>
             <div className="pt-4 flex gap-4">
-              <a href="https://www.facebook.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Facebook">
+              <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Facebook">
                 <FacebookIcon className="w-5 h-5" />
                 <span className="sr-only">Facebook</span>
               </a>
