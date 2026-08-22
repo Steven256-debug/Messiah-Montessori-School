@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
 
 interface HeroProps {
@@ -11,27 +11,13 @@ interface HeroProps {
 
 const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
   const ref = useRef(null);
-  
-  // Track the scroll position relative to this component
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-
-  // Map scroll progress to a Y translation (parallax effect)
-  // Background moves down slowly
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <div ref={ref} className="relative bg-primary py-32 sm:py-48 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-center overflow-hidden min-h-[70vh]">
       {imageUrl ? (
-        <motion.div 
-          style={{ y: backgroundY }}
-          className="absolute inset-0 z-0 origin-top will-change-transform"
-        >
+        <motion.div className="absolute inset-0 z-0 origin-top">
           <img 
-            className="w-full h-[140%] object-cover opacity-40 -mt-10 transform-gpu animate-[kenburns_30s_ease-in-out_infinite_alternate]" 
+            className="w-full h-full object-cover opacity-40 transform-gpu" 
             src={imageUrl} 
             alt="Hero Background" 
           />
@@ -42,10 +28,7 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
         <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-primary to-primary"></div>
       )}
 
-      <motion.div 
-        style={{ y: textY }}
-        className="relative z-10 max-w-4xl mx-auto will-change-transform px-4"
-      >
+      <motion.div className="relative z-10 max-w-4xl mx-auto px-4">
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
