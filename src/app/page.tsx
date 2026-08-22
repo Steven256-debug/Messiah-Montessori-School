@@ -100,16 +100,16 @@ export default function Home() {
       {/* Photo Mosaic Section */}
       <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto mb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 auto-rows-[300px] md:auto-rows-[450px]">
-          <div className="relative rounded-3xl overflow-hidden group shadow-sm">
-            <Image src="/gallery/school_classroom_3.jpg" alt="Classroom" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
-              <span className="text-white font-serif text-2xl drop-shadow-md">Engaging Classrooms</span>
+          <div className="relative rounded-3xl overflow-hidden group shadow-md hover:shadow-xl transition-shadow">
+            <Image src="/gallery/school_classroom_3.jpg" alt="Classroom" fill className="object-cover transition-transform duration-1000 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 flex items-end p-8 md:translate-y-4 md:group-hover:translate-y-0">
+              <span className="text-white font-serif text-3xl drop-shadow-lg">Engaging Classrooms</span>
             </div>
           </div>
-          <div className="relative rounded-3xl overflow-hidden group shadow-sm">
-            <Image src="/gallery/school_group_4.jpg" alt="Students" fill className="object-cover transition-transform duration-700 group-hover:scale-105 object-[center_30%]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
-              <span className="text-white font-serif text-2xl drop-shadow-md">Vibrant Community</span>
+          <div className="relative rounded-3xl overflow-hidden group shadow-md hover:shadow-xl transition-shadow">
+            <Image src="/gallery/school_group_4.jpg" alt="Students" fill className="object-cover transition-transform duration-1000 group-hover:scale-105 object-[center_30%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-500 flex items-end p-8 md:translate-y-4 md:group-hover:translate-y-0">
+              <span className="text-white font-serif text-3xl drop-shadow-lg">Vibrant Community</span>
             </div>
           </div>
         </div>

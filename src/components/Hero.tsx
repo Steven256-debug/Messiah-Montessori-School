@@ -24,8 +24,8 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
             fill
             priority
           />
-          <div className="absolute inset-0 bg-primary mix-blend-multiply opacity-80" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-95" />
+          <div className="absolute inset-0 bg-primary/60 mix-blend-multiply" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         </motion.div>
       ) : (
         <div className="absolute inset-0 z-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white via-primary to-primary"></div>
@@ -36,7 +36,7 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="text-4xl md:text-5xl lg:text-7xl font-bold font-serif tracking-tight text-white mb-6 leading-tight drop-shadow-lg"
+          className="text-4xl md:text-5xl lg:text-7xl font-bold font-serif tracking-tight text-white mb-6 leading-tight drop-shadow-md"
         >
           {title}
         </motion.h1>
@@ -46,7 +46,7 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="text-lg md:text-2xl text-stone-200 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-md"
+            className="text-lg md:text-2xl text-stone-100 max-w-2xl mx-auto font-light leading-relaxed drop-shadow-sm"
           >
             {subtitle}
           </motion.p>

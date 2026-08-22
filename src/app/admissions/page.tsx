@@ -28,30 +28,36 @@ export default function Admissions() {
 
         <ol className="mt-12 space-y-12 list-none pl-0">
           <FadeIn delay={0.1}>
-            <li className="relative pl-12">
-              <span className="absolute left-0 top-1 text-3xl font-serif text-accent font-bold opacity-30">01</span>
-              <h3 className="mt-0 text-2xl font-bold">Observation & Tour</h3>
-              <p className="text-base text-foreground/80">
-                The Montessori method must be seen to be understood. We require all prospective parents to visit the school, observe a working classroom through our specialized viewing areas, and meet with our Head of School.
-              </p>
+            <li className="flex flex-col sm:flex-row gap-2 sm:gap-6 items-start">
+              <span className="text-4xl font-serif text-accent font-bold opacity-30 shrink-0">01</span>
+              <div>
+                <h3 className="mt-0 text-2xl font-bold">Observation & Tour</h3>
+                <p className="text-base text-foreground/80 mt-2">
+                  The Montessori method must be seen to be understood. We require all prospective parents to visit the school, observe a working classroom through our specialized viewing areas, and meet with our Head of School.
+                </p>
+              </div>
             </li>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <li className="relative pl-12">
-              <span className="absolute left-0 top-1 text-3xl font-serif text-accent font-bold opacity-30">02</span>
-              <h3 className="mt-0 text-2xl font-bold">Application Submission</h3>
-              <p className="text-base text-foreground/80">
-                Following your tour, if you feel a strong alignment with our philosophy, you may submit a formal application along with the required records and the non-refundable application fee.
-              </p>
+            <li className="flex flex-col sm:flex-row gap-2 sm:gap-6 items-start">
+              <span className="text-4xl font-serif text-accent font-bold opacity-30 shrink-0">02</span>
+              <div>
+                <h3 className="mt-0 text-2xl font-bold">Application Submission</h3>
+                <p className="text-base text-foreground/80 mt-2">
+                  Following your tour, if you feel a strong alignment with our philosophy, you may submit a formal application along with the required records and the non-refundable application fee.
+                </p>
+              </div>
             </li>
           </FadeIn>
           <FadeIn delay={0.3}>
-            <li className="relative pl-12">
-              <span className="absolute left-0 top-1 text-3xl font-serif text-accent font-bold opacity-30">03</span>
-              <h3 className="mt-0 text-2xl font-bold">Child Visit & Interview</h3>
-              <p className="text-base text-foreground/80">
-                For older children, we schedule a brief, low-pressure visit to the classroom. This allows the guide to assess readiness and ensures the child feels comfortable in the environment. Parents will concurrently have a final interview.
-              </p>
+            <li className="flex flex-col sm:flex-row gap-2 sm:gap-6 items-start">
+              <span className="text-4xl font-serif text-accent font-bold opacity-30 shrink-0">03</span>
+              <div>
+                <h3 className="mt-0 text-2xl font-bold">Child Visit & Interview</h3>
+                <p className="text-base text-foreground/80 mt-2">
+                  For older children, we schedule a brief, low-pressure visit to the classroom. This allows the guide to assess readiness and ensures the child feels comfortable in the environment. Parents will concurrently have a final interview.
+                </p>
+              </div>
             </li>
           </FadeIn>
         </ol>
