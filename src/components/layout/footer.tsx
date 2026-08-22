@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Mail } from "lucide-react";
+import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export function Footer() {
   return (
@@ -45,20 +45,25 @@ export function Footer() {
               <a href="tel:0552675206" className="block hover:text-accent transition-colors mt-1">055 267 520 6</a>
             </p>
             <div className="pt-4 flex gap-4">
-              <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity" title="Facebook">
-                <Image src="/icons/facebook.jpg" alt="Facebook" width={24} height={24} className="rounded-md object-contain bg-white" />
+              <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Facebook">
+                <FacebookIcon className="w-5 h-5" />
+                <span className="sr-only">Facebook</span>
               </a>
-              <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity" title="Instagram">
-                <Image src="/icons/instagram.jpg" alt="Instagram" width={24} height={24} className="rounded-md object-contain bg-white" />
+              <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Instagram">
+                <InstagramIcon className="w-5 h-5" />
+                <span className="sr-only">Instagram</span>
               </a>
-              <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity" title="YouTube">
-                <Image src="/icons/youtube.jpg" alt="YouTube" width={24} height={24} className="rounded-md object-contain bg-white" />
+              <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="YouTube">
+                <YouTubeIcon className="w-5 h-5" />
+                <span className="sr-only">YouTube</span>
               </a>
-              <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity" title="TikTok">
-                <Image src="/icons/tiktok.jpg" alt="TikTok" width={24} height={24} className="rounded-md object-contain bg-white" />
+              <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="TikTok">
+                <TikTokIcon className="w-5 h-5" />
+                <span className="sr-only">TikTok</span>
               </a>
-              <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity" title="WhatsApp">
-                <Image src="/icons/whatsapp.jpg" alt="WhatsApp" width={24} height={24} className="rounded-md object-contain bg-white" />
+              <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="WhatsApp">
+                <WhatsAppIcon className="w-5 h-5" />
+                <span className="sr-only">WhatsApp</span>
               </a>
             </div>
           </address>

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { MapPin, Phone, Clock, MessageCircle, Mail, Globe } from "lucide-react";
+import { MapPin, Phone, Clock, Mail, Globe } from "lucide-react";
+import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { useState } from "react";
 
 export default function Contact() {
@@ -91,7 +91,7 @@ export default function Contact() {
                     <a href="tel:0243763525" className="block text-foreground/70 hover:text-accent transition-colors">024 376 352 5</a>
                     <a href="tel:0552675206" className="block text-foreground/70 hover:text-accent transition-colors mt-1">055 267 520 6</a>
                     <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="inline-flex items-center mt-3 text-accent hover:text-primary transition-colors font-medium text-sm">
-                      <Image src="/icons/whatsapp.jpg" alt="WhatsApp" width={18} height={18} className="mr-1.5 rounded-md object-contain" /> Message on WhatsApp
+                      <WhatsAppIcon className="w-4 h-4 mr-1.5" /> Message on WhatsApp
                     </a>
                   </p>
                 </div>
@@ -115,16 +115,16 @@ export default function Contact() {
                   <h3 className="font-bold text-primary text-lg">Social Media</h3>
                   <div className="mt-2 flex flex-col gap-2">
                     <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <Image src="/icons/facebook.jpg" alt="Facebook" width={18} height={18} className="mr-2 rounded-md object-contain" /> Messiah Montessori School
+                      <FacebookIcon className="w-4 h-4 mr-2" /> Messiah Montessori School
                     </a>
                     <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <Image src="/icons/instagram.jpg" alt="Instagram" width={18} height={18} className="mr-2 rounded-md object-contain" /> MessiahMontessoriSchool
+                      <InstagramIcon className="w-4 h-4 mr-2" /> MessiahMontessoriSchool
                     </a>
                     <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <Image src="/icons/youtube.jpg" alt="YouTube" width={18} height={18} className="mr-2 rounded-md object-contain" /> Messiah Montessori School
+                      <YouTubeIcon className="w-4 h-4 mr-2" /> Messiah Montessori School
                     </a>
                     <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <Image src="/icons/tiktok.jpg" alt="TikTok" width={18} height={18} className="mr-2 rounded-md object-contain" /> messiah_montessori
+                      <TikTokIcon className="w-4 h-4 mr-2" /> messiah_montessori
                     </a>
                   </div>
                 </div>
