@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 export default function Staff() {
   const staffMembers = [
     {
-      name: "Mrs. [Head of School Name]",
-      role: "Head of School",
+      name: "Mr. Maxwell",
+      role: "Principal",
       credentials: "B.Ed, Montessori Diploma",
-      bio: "Our Head of School brings years of dedicated experience in early childhood education. She is passionate about upholding the authentic Montessori method and ensuring a nurturing environment for every child.",
+      bio: "Mr. Maxwell brings years of dedicated experience in early childhood education. He is passionate about upholding the authentic Montessori method and ensuring a nurturing environment for every child.",
       hasImage: false
     },
     {
-      name: "Mr. [Primary Lead Name]",
-      role: "Primary Lead Guide",
+      name: "Mrs. Anna Amoafo",
+      role: "Principal",
       credentials: "AMI Primary Diploma",
-      bio: "With a calm demeanor and deep respect for the child's natural pace, our Primary Lead Guide ensures the classroom is a haven for deep concentration and joyful learning.",
+      bio: "With a calm demeanor and deep respect for the child's natural pace, Mrs. Amoafo ensures the classroom is a haven for deep concentration and joyful learning.",
       hasImage: false
     },
     {
