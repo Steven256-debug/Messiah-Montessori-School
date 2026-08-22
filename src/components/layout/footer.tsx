@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Mail, Facebook, Youtube, Instagram, Music2 } from "lucide-react";
 
 export function Footer() {
   return (
@@ -36,9 +37,30 @@ export function Footer() {
           <address className="not-italic space-y-3 font-light text-stone-400">
             <p>Manso-Antoakrom<br/>Ghana</p>
             <p className="pt-2">
-              <a href="tel:0243763525" className="block hover:text-accent transition-colors mt-1">024 376 352 5</a>
+              <a href="mailto:messiahms18@gmail.com" className="flex items-center hover:text-accent transition-colors mt-1">
+                <Mail className="w-4 h-4 mr-2" /> messiahms18@gmail.com
+              </a>
+              <a href="tel:0243763525" className="block hover:text-accent transition-colors mt-2">024 376 352 5</a>
               <a href="tel:0552675206" className="block hover:text-accent transition-colors mt-1">055 267 520 6</a>
             </p>
+            <div className="pt-4 flex gap-4">
+              <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="Facebook">
+                <Facebook className="w-5 h-5" />
+                <span className="sr-only">Facebook</span>
+              </a>
+              <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="Instagram">
+                <Instagram className="w-5 h-5" />
+                <span className="sr-only">Instagram</span>
+              </a>
+              <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="YouTube">
+                <Youtube className="w-5 h-5" />
+                <span className="sr-only">YouTube</span>
+              </a>
+              <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="TikTok">
+                <Music2 className="w-5 h-5" />
+                <span className="sr-only">TikTok</span>
+              </a>
+            </div>
           </address>
         </div>
 

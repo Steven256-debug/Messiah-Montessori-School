@@ -2,7 +2,7 @@
 
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { MapPin, Phone, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle, Mail, Facebook, Youtube, Instagram, Music2 } from "lucide-react";
 import { useState } from "react";
 
 export default function Contact() {
@@ -93,6 +93,39 @@ export default function Contact() {
                       <MessageCircle className="w-4 h-4 mr-1.5" /> Message on WhatsApp
                     </a>
                   </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-accent/10 rounded-full text-accent">
+                  <Mail className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-primary text-lg">Email</h3>
+                  <p className="mt-1">
+                    <a href="mailto:messiahms18@gmail.com" className="block text-foreground/70 hover:text-accent transition-colors">messiahms18@gmail.com</a>
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-accent/10 rounded-full text-accent">
+                  <Facebook className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-primary text-lg">Social Media</h3>
+                  <div className="mt-2 flex flex-col gap-2">
+                    <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
+                      <Facebook className="w-4 h-4 mr-2" /> Messiah Montessori School
+                    </a>
+                    <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
+                      <Instagram className="w-4 h-4 mr-2" /> MessiahMontessoriSchool
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
+                      <Youtube className="w-4 h-4 mr-2" /> Messiah Montessori School
+                    </a>
+                    <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
+                      <Music2 className="w-4 h-4 mr-2" /> messiah_montessori
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-4">
