@@ -21,9 +21,7 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
   // Map scroll progress to a Y translation (parallax effect)
   // Background moves down slowly
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
-  // Text moves up slightly faster, fading out
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
     <div ref={ref} className="relative bg-primary py-32 sm:py-48 px-4 sm:px-6 lg:px-8 flex items-center justify-center text-center overflow-hidden min-h-[70vh]">
@@ -45,8 +43,8 @@ const Hero = ({ title, subtitle, imageUrl }: HeroProps) => {
       )}
 
       <motion.div 
-        style={{ y: textY, opacity: textOpacity }}
-        className="relative z-10 max-w-4xl mx-auto will-change-transform"
+        style={{ y: textY }}
+        className="relative z-10 max-w-4xl mx-auto will-change-transform px-4"
       >
         <motion.h1 
           initial={{ opacity: 0, y: 30 }}

@@ -30,7 +30,7 @@ export function FadeIn({ children, delay = 0, direction = "up", className = "" }
         x: 0, 
         y: 0 
       }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "0px" }}
       transition={{
         duration: 0.7,
         delay: delay,
