@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Facebook, Youtube, Instagram, Music2 } from "lucide-react";
+import { Mail, Globe, Camera, Play, Music } from "lucide-react";
 
 export function Footer() {
   return (
@@ -45,19 +45,19 @@ export function Footer() {
             </p>
             <div className="pt-4 flex gap-4">
               <a href="https://www.facebook.com/search/top?q=Messiah%20Montessori%20School" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="Facebook">
-                <Facebook className="w-5 h-5" />
+                <Globe className="w-5 h-5" />
                 <span className="sr-only">Facebook</span>
               </a>
               <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="Instagram">
-                <Instagram className="w-5 h-5" />
+                <Camera className="w-5 h-5" />
                 <span className="sr-only">Instagram</span>
               </a>
               <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="YouTube">
-                <Youtube className="w-5 h-5" />
+                <Play className="w-5 h-5" />
                 <span className="sr-only">YouTube</span>
               </a>
               <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors" title="TikTok">
-                <Music2 className="w-5 h-5" />
+                <Music className="w-5 h-5" />
                 <span className="sr-only">TikTok</span>
               </a>
             </div>
