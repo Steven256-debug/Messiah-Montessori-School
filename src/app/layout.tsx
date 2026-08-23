@@ -3,7 +3,6 @@ import { Quicksand, Lora } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BackgroundBlobs } from "@/components/ui/BackgroundBlobs";
-import { Toaster } from "sonner";
 import "./globals.css";
 
 const quicksand = Quicksand({
@@ -17,38 +16,30 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.messiahmontessori.com'),
+  metadataBase: new URL('https://messiahmontessori.com'),
   title: {
     default: "Messiah Montessori School | Manso-Antoakrom",
     template: "%s | Messiah Montessori School"
   },
-  description: "A premium, faith-based Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS education.",
+  description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
   openGraph: {
-    title: "Messiah Montessori School | Manso-Antoakrom",
-    description: "A premium, faith-based Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS education.",
-    url: "/",
+    title: "Messiah Montessori School",
+    description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
+    url: "https://messiahmontessori.com",
     siteName: "Messiah Montessori School",
-    locale: "en_GH",
+    locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/gallery/school_fountain_new.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Messiah Montessori School Campus",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Messiah Montessori School",
-    description: "Empowering learners to discover their God-given talents and fulfill their purpose.",
-    images: ["/gallery/school_fountain_new.jpg"],
+    description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
   },
 };
 
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { Analytics } from "@vercel/analytics/react";
 
 export default function RootLayout({
   children,
@@ -66,7 +57,7 @@ export default function RootLayout({
         <WhatsAppButton />
         <ScrollToTop />
         <Footer />
-        <Toaster position="bottom-right" toastOptions={{ style: { background: 'white', color: '#1a1a1a', border: '1px solid #f5f5f4' } }} />
+        <Analytics />
       </body>
     </html>
   );

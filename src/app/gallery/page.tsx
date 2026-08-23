@@ -1,7 +1,6 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import type { Metadata } from "next";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Gallery | Messiah Montessori School",
@@ -32,11 +31,10 @@ export default function Gallery() {
           {images.map((img, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
               <div className="group aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 shadow-sm relative cursor-pointer">
-                <Image 
+                <img 
                   src={img.src} 
                   alt={img.alt} 
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <span className="text-white font-serif text-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{img.alt}</span>

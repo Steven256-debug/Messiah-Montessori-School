@@ -25,7 +25,7 @@ export const newsArticles: NewsArticle[] = [
     category: "Facilities & Programs",
     excerpt: "Physical fitness and water safety are essential. We are thrilled to launch our new swimming program in our campus pool.",
     content: "We are proud to announce the addition of specialized swimming lessons to our extracurricular programming! At Messiah Montessori School, we focus on the holistic development of the child—mind, body, and spirit.\n\nSwimming is not only a fantastic form of physical exercise but also a critical life skill. Under the supervision of certified and experienced swimming instructors, students from Primary to JHS will now have weekly scheduled sessions in our school pool.\n\nSafety is our utmost priority. Our pool area is constantly monitored, and lessons are tailored to accommodate all skill levels, from beginners gaining water confidence to advanced swimmers perfecting their strokes. We believe this new program will significantly enhance our students' physical fitness, coordination, and overall well-being.",
-    image: "/gallery/swimming_pool.jpg"
+    image: "/gallery/school_pool_edited.jpg"
   },
   {
     slug: "importance-of-abacus",

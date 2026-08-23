@@ -5,20 +5,20 @@ import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } fr
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-stone-200 py-16 border-t border-primary/20">
-      <div className="container mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8">
+    <footer className="bg-primary text-stone-300 py-16 border-t border-white/10">
+      <div className="container mx-auto px-4 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 lg:gap-8">
         
         <div className="md:col-span-2">
           <div className="flex items-center gap-5 mb-6">
-            <Link href="/" className="bg-white rounded-2xl p-1.5 shadow-xl shrink-0 flex items-center justify-center relative w-20 h-20">
-              <Image src="/logo.png" alt="Messiah Montessori Logo" fill className="object-contain" />
-            </Link>
+            <div className="bg-white rounded-2xl p-1.5 shadow-xl shrink-0 flex items-center justify-center">
+              <Image src="/logo.png" alt="Messiah Montessori Logo" width={88} height={88} className="h-20 w-auto object-contain" />
+            </div>
             <div>
               <h3 className="font-serif text-2xl md:text-3xl text-white mb-1">Messiah Montessori</h3>
               <p className="text-accent font-medium italic text-lg">&quot;Nyame mma&quot;</p>
             </div>
           </div>
-          <p className="text-stone-200 font-light leading-relaxed max-w-sm mb-6">
+          <p className="text-stone-400 font-light leading-relaxed max-w-sm mb-6">
             Empowering learners to discover their God-given talents and fulfill them in a conducive learning environment.
           </p>
         </div>
@@ -36,7 +36,7 @@ export function Footer() {
         
         <div>
           <h3 className="font-bold text-white mb-6 uppercase tracking-wider text-sm">Visit Us</h3>
-          <address className="not-italic space-y-3 font-light text-stone-200">
+          <address className="not-italic space-y-3 font-light text-stone-400">
             <p>Manso-Antoakrom<br/>Ghana</p>
             <p className="pt-2">
               <a href="mailto:messiahms18@gmail.com" className="flex items-center hover:text-accent transition-colors mt-1">
@@ -46,23 +46,23 @@ export function Footer() {
               <a href="tel:0552675206" className="block hover:text-accent transition-colors mt-1">055 267 520 6</a>
             </p>
             <div className="pt-4 flex gap-4">
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="text-stone-300 hover:text-accent transition-colors" title="Facebook">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Facebook">
                 <FacebookIcon className="w-5 h-5" />
                 <span className="sr-only">Facebook</span>
               </a>
-              <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="text-stone-300 hover:text-accent transition-colors" title="Instagram">
+              <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="Instagram">
                 <InstagramIcon className="w-5 h-5" />
                 <span className="sr-only">Instagram</span>
               </a>
-              <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="text-stone-300 hover:text-accent transition-colors" title="YouTube">
+              <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="YouTube">
                 <YouTubeIcon className="w-5 h-5" />
                 <span className="sr-only">YouTube</span>
               </a>
-              <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="text-stone-300 hover:text-accent transition-colors" title="TikTok">
+              <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="TikTok">
                 <TikTokIcon className="w-5 h-5" />
                 <span className="sr-only">TikTok</span>
               </a>
-              <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="text-stone-300 hover:text-accent transition-colors" title="WhatsApp">
+              <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-accent transition-colors" title="WhatsApp">
                 <WhatsAppIcon className="w-5 h-5" />
                 <span className="sr-only">WhatsApp</span>
               </a>
@@ -72,7 +72,7 @@ export function Footer() {
 
       </div>
       
-      <div className="container mx-auto px-4 lg:px-8 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-stone-300 font-light">
+      <div className="container mx-auto px-4 lg:px-8 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm text-stone-500 font-light">
         <p>&copy; {new Date().getFullYear()} Messiah Montessori School. All rights reserved.</p>
         <p className="mt-2 md:mt-0">Designed with precision.</p>
       </div>

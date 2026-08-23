@@ -63,7 +63,7 @@ export async function POST(request: Request) {
 
     const { error } = await resend.emails.send({
       from: 'Messiah Montessori <onboarding@resend.dev>', // Use onboarding default for resend if no domain is verified
-      to: ['admissions@messiahmontessori.com'], 
+      to: ['steventesla756@gmail.com'], 
       subject: `New Contact Form Submission: ${subject}`,
       html: `
         <h2>New Message from ${name}</h2>

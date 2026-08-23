@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactNode } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 interface CardProps {
@@ -20,15 +19,14 @@ const Card = ({ title, description, image, children, className = "", delay = 0 }
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay }}
-      className={`group bg-white/60 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${className}`}
+      className={`group flex flex-col bg-white/60 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${className}`}
     >
       {image && (
         <div className="h-56 overflow-hidden bg-stone-100 relative">
-          <Image 
+          <img 
             src={image} 
             alt={title} 
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105" 
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
           />
           <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500" />
         </div>

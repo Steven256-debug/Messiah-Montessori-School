@@ -3,15 +3,24 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { newsArticles } from "@/lib/news";
+import { fetchNewsArticles } from "@/lib/contentful";
+import { newsArticles as fallbackNews } from "@/lib/news";
 
 export const metadata: Metadata = {
   title: "Journal & News | Messiah Montessori School",
   description: "Insights into the Montessori philosophy and updates from the Messiah Montessori School community.",
 };
 
-export default function News() {
+export const revalidate = 60; // Revalidate every minute
+
+export default async function News() {
+  let articles = await fetchNewsArticles();
+  
+  // Fallback to local data if Contentful is not yet configured
+  if (articles.length === 0) {
+    articles = fallbackNews;
+  }
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Hero 
@@ -22,16 +31,15 @@ export default function News() {
       
       <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="space-y-12">
-          {newsArticles.map((article, idx) => (
+          {articles.map((article, idx) => (
             <FadeIn key={idx} delay={idx * 0.1}>
               <article className="group bg-white rounded-2xl shadow-[0_2px_20px_-10px_rgba(0,0,0,0.05)] border border-stone-100 hover:shadow-xl transition-all duration-500 hover:-translate-y-1 overflow-hidden flex flex-col md:flex-row">
                 {article.image && (
                   <div className="md:w-1/3 aspect-video md:aspect-auto relative overflow-hidden bg-stone-100 shrink-0">
-                    <Image 
+                    <img 
                       src={article.image} 
                       alt={article.title} 
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105" 
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                     />
                   </div>
                 )}

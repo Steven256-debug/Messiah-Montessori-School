@@ -1,6 +1,5 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -34,7 +33,7 @@ export default function OurStory() {
 
         <FadeIn delay={0.25} className="not-prose my-16">
           <div className="w-full aspect-[21/9] rounded-2xl overflow-hidden shadow-lg relative">
-            <Image src="/gallery/school_fountain_new.jpg" alt="Students by the fountain" fill className="object-cover object-center" />
+            <img src="/gallery/school_fountain_new.jpg" alt="Students by the fountain" className="w-full h-full object-cover object-center" />
             <div className="absolute inset-0 bg-primary/10"></div>
           </div>
         </FadeIn>

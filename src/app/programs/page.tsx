@@ -2,7 +2,6 @@ import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { CheckCircle2, Music, Calculator } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Programs & Facilities | Messiah Montessori School",
@@ -25,30 +24,30 @@ export default function Programs() {
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
-          <FadeIn delay={0.1} className="h-full">
-            <div className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow border border-stone-100 border-b-4 border-b-primary h-full flex flex-col justify-center">
+          <FadeIn delay={0.1}>
+            <div className="bg-[#f0f4f8] rounded-2xl p-8 text-center border-b-4 border-primary shadow-sm h-full flex flex-col justify-center">
               <h3 className="text-2xl font-bold text-primary mb-2">Creche</h3>
               <p className="text-sm font-medium text-stone-500 mb-4">Ages 6 months - 3 years</p>
               <p className="text-foreground/70 font-light text-sm">A nurturing and safe environment focused on sensory exploration, motor skills, and early language development.</p>
             </div>
           </FadeIn>
-          <FadeIn delay={0.2} className="h-full">
-            <div className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow border border-stone-100 border-b-4 border-b-primary h-full flex flex-col justify-center">
-              <h3 className="text-2xl font-bold text-primary mb-2">Nursery</h3>
+          <FadeIn delay={0.2}>
+            <div className="bg-[#e6f4ea] rounded-2xl p-8 text-center border-b-4 border-green-600 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-green-700 mb-2">Nursery</h3>
               <p className="text-sm font-medium text-stone-500 mb-4">Ages 3 - 5 years</p>
               <p className="text-foreground/70 font-light text-sm">Fostering independence and foundational skills in practical life, sensorial, language, and mathematics.</p>
             </div>
           </FadeIn>
-          <FadeIn delay={0.3} className="h-full">
-            <div className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow border border-stone-100 border-b-4 border-b-accent h-full flex flex-col justify-center">
-              <h3 className="text-2xl font-bold text-accent mb-2">Primary</h3>
+          <FadeIn delay={0.3}>
+            <div className="bg-[#fef3c7] rounded-2xl p-8 text-center border-b-4 border-yellow-500 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-yellow-700 mb-2">Primary</h3>
               <p className="text-sm font-medium text-stone-500 mb-4">Ages 6 - 11 years</p>
               <p className="text-foreground/70 font-light text-sm">Empowering students through project-based learning, critical thinking, and a robust core curriculum.</p>
             </div>
           </FadeIn>
-          <FadeIn delay={0.4} className="h-full">
-            <div className="bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-md transition-shadow border border-stone-100 border-b-4 border-b-accent h-full flex flex-col justify-center">
-              <h3 className="text-2xl font-bold text-accent mb-2">JHS</h3>
+          <FadeIn delay={0.4}>
+            <div className="bg-[#e0f2fe] rounded-2xl p-8 text-center border-b-4 border-blue-500 shadow-sm h-full flex flex-col justify-center">
+              <h3 className="text-2xl font-bold text-blue-700 mb-2">JHS</h3>
               <p className="text-sm font-medium text-stone-500 mb-4">Ages 12 - 15 years</p>
               <p className="text-foreground/70 font-light text-sm">Preparing adolescents for the future with advanced studies, leadership opportunities, and character development.</p>
             </div>
@@ -88,8 +87,8 @@ export default function Programs() {
           <FadeIn direction="right" delay={0.2}>
             <h3 className="text-3xl font-serif text-primary mb-8">Our Facilities & Features</h3>
             <div className="space-y-8">
-              <div className="relative h-64 overflow-hidden rounded-xl shadow-md mb-8">
-                <Image src="/gallery/swimming_pool.jpg" alt="Swimming Pool Facility" fill className="object-cover" />
+              <div className="rounded-xl overflow-hidden shadow-md aspect-video mb-8">
+                <img src="/gallery/swimming_pool.jpg" alt="Swimming Pool Facility" className="w-full h-full object-cover" />
               </div>
               <ul className="grid sm:grid-cols-2 gap-4">
                 {[

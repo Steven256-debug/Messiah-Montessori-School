@@ -1,20 +1,29 @@
 import Hero from "@/components/Hero";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { getArticleBySlug, newsArticles } from "@/lib/news";
+import { getArticleBySlug as getFallbackArticle, newsArticles as fallbackNews } from "@/lib/news";
+import { fetchArticleBySlug, fetchNewsArticles } from "@/lib/contentful";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
+import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
+import { BLOCKS } from '@contentful/rich-text-types';
+
+export const revalidate = 60; // Revalidate every minute
 
 export async function generateStaticParams() {
-  return newsArticles.map((article) => ({
+  let articles = await fetchNewsArticles();
+  if (articles.length === 0) articles = fallbackNews;
+  
+  return articles.map((article) => ({
     slug: article.slug,
   }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
-  const article = getArticleBySlug(resolvedParams.slug);
+  let article = await fetchArticleBySlug(resolvedParams.slug);
+  if (!article) article = getFallbackArticle(resolvedParams.slug);
   
   if (!article) {
     return {
@@ -30,7 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
-  const article = getArticleBySlug(resolvedParams.slug);
+  let article = await fetchArticleBySlug(resolvedParams.slug);
+  if (!article) article = getFallbackArticle(resolvedParams.slug);
 
   if (!article) {
     notFound();
@@ -57,14 +67,31 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="flex items-center gap-4 text-sm font-medium text-accent mb-8 not-prose">
               <span>{article.category}</span>
               <span className="w-1 h-1 rounded-full bg-stone-300"></span>
-              <span className="text-stone-400 font-light">{article.date}</span>
+              <span className="text-stone-400 font-light">
+                {new Date(article.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </span>
             </div>
             
-            {article.content.split('\n\n').map((paragraph, idx) => (
-              <p key={idx} className="text-foreground/80 font-light leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
+            {typeof article.content === 'string' ? (
+              article.content.split('\n\n').map((paragraph, idx) => (
+                <p key={idx} className="text-foreground/80 font-light leading-relaxed mb-6">
+                  {paragraph}
+                </p>
+              ))
+            ) : (
+              <div className="contentful-rich-text">
+                {documentToReactComponents(article.content as any, {
+                  renderNode: {
+                    [BLOCKS.PARAGRAPH]: (node, children) => (
+                      <p className="text-foreground/80 font-light leading-relaxed mb-6">{children}</p>
+                    ),
+                    [BLOCKS.HEADING_2]: (node, children) => (
+                      <h2 className="text-2xl md:text-3xl font-serif text-primary mt-12 mb-6">{children}</h2>
+                    ),
+                  }
+                })}
+              </div>
+            )}
           </article>
         </FadeIn>
       </main>

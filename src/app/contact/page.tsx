@@ -5,7 +5,6 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { MapPin, Phone, Clock, Mail, Globe } from "lucide-react";
 import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } from "@/components/SocialIcons";
 import { useState } from "react";
-import { toast } from "sonner";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -15,6 +14,8 @@ export default function Contact() {
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { id, value } = e.target;
@@ -24,6 +25,8 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus("idle");
+    setErrorMessage("");
 
     try {
       const response = await fetch("/api/contact", {
@@ -40,14 +43,11 @@ export default function Contact() {
         throw new Error(data.error || "Failed to send message");
       }
 
-      toast.success("Message Sent Successfully!", {
-        description: "Thank you for reaching out. We will get back to you shortly.",
-      });
+      setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "Schedule an Observation/Tour", message: "" });
     } catch (error) {
-      toast.error("Failed to send message", {
-        description: error instanceof Error ? error.message : "An unexpected error occurred.",
-      });
+      setSubmitStatus("error");
+      setErrorMessage(error instanceof Error ? error.message : "An unexpected error occurred.");
     } finally {
       setIsSubmitting(false);
     }
@@ -148,6 +148,18 @@ export default function Contact() {
             <div className="bg-white p-10 md:p-12 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
               <h3 className="text-3xl font-serif text-primary mb-2">Send a Message</h3>
               <p className="text-stone-500 mb-8 font-light">Fill out the form below and we will get back to you shortly.</p>
+              
+              {submitStatus === "success" && (
+                <div className="mb-6 p-4 bg-green-50 text-green-700 rounded-xl border border-green-200">
+                  Thank you! Your message has been sent successfully. We will get back to you soon.
+                </div>
+              )}
+
+              {submitStatus === "error" && (
+                <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">
+                  {errorMessage}
+                </div>
+              )}
 
               <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
