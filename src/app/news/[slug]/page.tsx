@@ -80,6 +80,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               ))
             ) : (
               <div className="contentful-rich-text">
+                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
                 {documentToReactComponents(article.content as any, {
                   renderNode: {
                     [BLOCKS.PARAGRAPH]: (node, children) => (

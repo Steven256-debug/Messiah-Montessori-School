@@ -9,6 +9,7 @@ const client = contentful.createClient({
 export async function fetchNewsArticles(): Promise<NewsArticle[]> {
   try {
     const entries = await client.getEntries({ content_type: 'genericContent', order: ['-fields.date'] });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return entries.items.map((item: any) => ({
       slug: item.fields.slug,
       title: item.fields.title,
@@ -35,6 +36,7 @@ export async function fetchArticleBySlug(slug: string): Promise<NewsArticle | un
     
     if (entries.items.length === 0) return undefined;
     
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const item: any = entries.items[0];
     return {
       slug: item.fields.slug,

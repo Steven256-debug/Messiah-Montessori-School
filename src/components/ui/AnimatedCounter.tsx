@@ -13,8 +13,6 @@ interface AnimatedCounterProps {
 export function AnimatedCounter({ from = 0, to, suffix = "", className = "" }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
-  const [hasAnimated, setHasAnimated] = useState(false);
-  
   const motionValue = useMotionValue(from);
   const springValue = useSpring(motionValue, {
     damping: 30,
@@ -23,11 +21,10 @@ export function AnimatedCounter({ from = 0, to, suffix = "", className = "" }: A
   });
 
   useEffect(() => {
-    if (inView && !hasAnimated) {
+    if (inView) {
       motionValue.set(to);
-      setHasAnimated(true);
     }
-  }, [inView, motionValue, to, hasAnimated]);
+  }, [inView, motionValue, to]);
 
   useEffect(() => {
     return springValue.on("change", (latest) => {
