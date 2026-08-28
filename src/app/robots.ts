@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://messiahmontessori.com/sitemap.xml',
+    sitemap: 'https://messiahmontessorigh.com/sitemap.xml',
   };
 }

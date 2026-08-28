@@ -16,7 +16,7 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://messiahmontessori.com'),
+  metadataBase: new URL('https://messiahmontessorigh.com'),
   title: {
     default: "Messiah Montessori School | Manso-Antoakrom",
     template: "%s | Messiah Montessori School"
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Messiah Montessori School",
     description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
-    url: "https://messiahmontessori.com",
+    url: "https://messiahmontessorigh.com",
     siteName: "Messiah Montessori School",
     locale: "en_US",
     type: "website",
