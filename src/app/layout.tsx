@@ -29,11 +29,20 @@ export const metadata: Metadata = {
     siteName: "Messiah Montessori School",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/gallery/school_group_4.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Messiah Montessori School Campus",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Messiah Montessori School",
     description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
+    images: ["/gallery/school_group_4.jpg"],
   },
 };
 

@@ -6,8 +6,26 @@ import { ArrowRight, Users, BookOpen, GraduationCap, Trophy } from "lucide-react
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "School",
+    name: "Messiah Montessori School",
+    url: "https://messiahmontessorigh.com",
+    logo: "https://messiahmontessorigh.com/gallery/school_group_4.jpg",
+    description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Manso-Antoakrom",
+      addressCountry: "GH"
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Hero 
         title="Welcome to Messiah Montessori School" 
         subtitle="Empowering learners to discover their God-given talents and fulfill their purpose in the global world."
