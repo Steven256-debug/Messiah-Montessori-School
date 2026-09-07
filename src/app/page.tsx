@@ -10,8 +10,8 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "School",
     name: "Messiah Montessori School",
-    url: "https://messiahmontessorigh.com",
-    logo: "https://messiahmontessorigh.com/gallery/school_group_4.jpg",
+    url: "https://www.messiahmontessorigh.com",
+    logo: "https://www.messiahmontessorigh.com/gallery/school_group_4.jpg",
     description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
     address: {
       "@type": "PostalAddress",
