@@ -1,49 +1,51 @@
 import Hero from "@/components/Hero";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { CampusGalleryClient } from "@/components/gallery/CampusGalleryClient";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Gallery | Messiah Montessori School",
-  description: "A visual exploration of the prepared environments and the joy of self-directed work at Messiah Montessori School.",
+  title: "Campus Gallery",
+  description:
+    "A visual exploration of the prepared environments, sunlit courtyard, swimming pool, and daily campus life at Messiah Montessori School.",
 };
 
 export default function Gallery() {
-  const images = [
-    { src: "/gallery/school_fountain_1.jpg", alt: "Students by the fountain" },
-    { src: "/gallery/school_fountain_new.jpg", alt: "Fountain view" },
-    { src: "/gallery/school_mural_2.jpg", alt: "Students in front of mural" },
-    { src: "/gallery/school_classroom_3.jpg", alt: "Classroom learning" },
-    { src: "/gallery/school_bus_new.jpg", alt: "Our school bus" },
-    { src: "/gallery/school_group_4.jpg", alt: "Group of students" },
-    { src: "/gallery/school_fountain_side_5.jpg", alt: "Students near the fountain" },
-  ];
-
   return (
     <div className="flex flex-col min-h-screen">
-      <Hero 
-        title="Inside the Classroom" 
-        subtitle="A visual exploration of the prepared environment and the joy of self-directed work."
+      <Hero
+        eyebrow="Campus Photo Archive"
+        title="Inside the Classroom"
+        subtitle="A visual exploration of the prepared environment, sunlit courtyard, and the joy of self-directed work."
         imageUrl="/gallery/school_fountain_1.jpg"
+        imageAlt="Students gathered by the campus courtyard fountain"
       />
-      
-      <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {images.map((img, idx) => (
-            <FadeIn key={idx} delay={idx * 0.1}>
-              <div className="group aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 shadow-sm relative cursor-pointer">
-                <img 
-                  src={img.src} 
-                  alt={img.alt} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-                  <span className="text-white font-serif text-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{img.alt}</span>
-                </div>
-              </div>
-            </FadeIn>
-          ))}
+
+      <CampusGalleryClient />
+
+      <section className="bg-white border-t border-stone-200/80 py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <h2 className="font-serif text-3xl font-bold text-primary sm:text-4xl">
+              Observe our campus in person
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-foreground/75 font-light sm:text-lg">
+              Photographs show the spaces, yet nothing replaces watching a calm
+              Montessori work cycle firsthand in Manso-Antoakrom.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 lg:col-span-4 lg:justify-self-end">
+            <Link
+              href="/contact#tour"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-primary shadow-md hover:bg-primary hover:text-white transition-all"
+            >
+              <span>Book a Campus Tour</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

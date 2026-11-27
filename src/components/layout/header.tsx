@@ -1,11 +1,25 @@
 "use client";
 
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { useState } from "react";
+
+const NAV_LINKS = [
+  { href: "/our-story", label: "Our Story" },
+  { href: "/programs", label: "Programs" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+const MOBILE_EXTRA_LINKS = [
+  { href: "/method", label: "Montessori Method" },
+  { href: "/staff", label: "Our Guides" },
+] as const;
 
 export function Header() {
   const { scrollY } = useScroll();
@@ -14,56 +28,99 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 50);
+    setIsScrolled(latest > 40);
   });
 
   const isSolid = isScrolled || isMobileMenuOpen;
-  
-  const isActive = (path: string) => pathname === path || (path !== '/' && pathname.startsWith(path));
+
+  const isActive = (path: string) =>
+    pathname === path || (path !== "/" && pathname.startsWith(path));
 
   return (
-    <motion.header 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        isSolid 
-          ? "bg-white/95 backdrop-blur-xl border-b border-white/50 shadow-sm py-0 text-foreground" 
-          : "bg-transparent border-transparent shadow-none py-2 text-white"
-      }`}
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${isSolid
+        ? "bg-white/95 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_4px_24px_rgba(44,94,67,0.07)] text-foreground"
+        : "bg-gradient-to-b from-black/45 via-black/20 to-transparent border-transparent shadow-none text-white"
+        }`}
     >
-      <div className="container mx-auto px-4 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group z-50" onClick={() => setIsMobileMenuOpen(false)}>
-          <Image 
-            src="/logo.png" 
-            alt="Messiah Montessori Logo" 
-            width={48} 
-            height={48} 
-            className="h-12 w-auto shrink-0 object-contain transition-transform group-hover:scale-105 rounded-full bg-white shadow-sm" 
-          />
-          <span className={`font-serif text-xl md:text-2xl font-bold transition-colors ${isSolid ? 'text-primary group-hover:text-primary/80' : 'text-white group-hover:text-white/80'}`}>
+      <div className="w-full px-4 sm:px-6 lg:px-8 h-18 md:h-20 flex items-center justify-between gap-4">
+        {/* Brand anchored cleanly to the left */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group z-50 shrink-0"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <div className="relative h-11 w-11 md:h-12 md:w-12 rounded-full bg-white p-0.5 shadow-sm ring-1 ring-black/5 overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/logo.png"
+              alt="Messiah Montessori Logo"
+              width={48}
+              height={48}
+              priority
+              className="h-full w-full object-contain rounded-full"
+            />
+          </div>
+          <span
+            className={`font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap transition-colors ${isSolid
+              ? "text-primary group-hover:text-primary/85"
+              : "text-white drop-shadow-sm group-hover:text-white/90"
+              }`}
+          >
             Messiah Montessori
           </span>
         </Link>
 
-        <nav className={`hidden md:flex items-center gap-8 font-medium text-sm tracking-wide ${isSolid ? 'text-foreground/80' : 'text-white'}`}>
-          <Link href="/our-story" className={`transition-colors ${isActive('/our-story') ? (isSolid ? 'text-accent' : 'text-accent drop-shadow-md') : 'hover:text-primary'}`}>Our Story</Link>
-          <Link href="/programs" className={`transition-colors ${isActive('/programs') ? (isSolid ? 'text-accent' : 'text-accent drop-shadow-md') : 'hover:text-primary'}`}>Programs</Link>
-          <Link href="/admissions" className={`transition-colors ${isActive('/admissions') ? (isSolid ? 'text-accent' : 'text-accent drop-shadow-md') : 'hover:text-primary'}`}>Admissions</Link>
-          <Link href="/news" className={`transition-colors ${isActive('/news') ? (isSolid ? 'text-accent' : 'text-accent drop-shadow-md') : 'hover:text-primary'}`}>News</Link>
-          <Link href="/contact" className={`transition-colors ${isActive('/contact') ? (isSolid ? 'text-accent' : 'text-accent drop-shadow-md') : 'hover:text-primary'}`}>Contact</Link>
+        {/* Centered Navigation Links */}
+        <nav
+          aria-label="Primary Navigation"
+          className={`hidden md:flex items-center gap-5 lg:gap-7 font-medium text-sm tracking-wide ${isSolid ? "text-foreground/80" : "text-white/95"
+            }`}
+        >
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative py-1.5 whitespace-nowrap transition-colors duration-200 ${active
+                  ? isSolid
+                    ? "text-accent font-semibold"
+                    : "text-accent font-semibold drop-shadow-sm"
+                  : isSolid
+                    ? "hover:text-primary"
+                    : "hover:text-accent"
+                  }`}
+              >
+                {link.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                  />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-4 z-50">
-          <Link 
+        {/* CTA & Mobile Menu Toggle anchored cleanly to the right */}
+        <div className="flex items-center gap-3 z-50 shrink-0">
+          <Link
             href="/contact#tour"
-            className="hidden md:inline-flex bg-accent text-primary px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-accent/90 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-accent/20"
+            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap bg-accent text-primary px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-md shadow-accent/20"
           >
-            Book a Tour
+            <span>Book a Tour</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
-          <button 
-            className={`md:hidden p-2 transition-colors hover:text-accent ${isSolid ? 'text-foreground' : 'text-white'}`} 
-            aria-label="Menu"
+          <button
+            type="button"
+            className={`md:hidden p-2 rounded-lg transition-colors hover:text-accent ${isSolid ? "text-foreground hover:bg-stone-100" : "text-white hover:bg-white/10"
+              }`}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -75,23 +132,35 @@ export function Header() {
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-white/95 backdrop-blur-xl border-b border-stone-200 shadow-lg overflow-hidden text-foreground absolute top-20 left-0 w-full max-h-[calc(100vh-5rem)] overflow-y-auto"
+            transition={{ duration: 0.25 }}
+            className="md:hidden bg-white/98 backdrop-blur-xl border-b border-stone-200 shadow-xl overflow-hidden text-foreground absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto"
           >
-            <nav className="flex flex-col px-4 py-6 gap-2">
-              <Link href="/our-story" onClick={() => setIsMobileMenuOpen(false)} className={`px-4 py-3 text-lg font-medium rounded-lg transition-colors ${isActive('/our-story') ? 'bg-stone-50 text-accent' : 'hover:bg-stone-50'}`}>Our Story</Link>
-              <Link href="/programs" onClick={() => setIsMobileMenuOpen(false)} className={`px-4 py-3 text-lg font-medium rounded-lg transition-colors ${isActive('/programs') ? 'bg-stone-50 text-accent' : 'hover:bg-stone-50'}`}>Programs</Link>
-              <Link href="/admissions" onClick={() => setIsMobileMenuOpen(false)} className={`px-4 py-3 text-lg font-medium rounded-lg transition-colors ${isActive('/admissions') ? 'bg-stone-50 text-accent' : 'hover:bg-stone-50'}`}>Admissions</Link>
-              <Link href="/news" onClick={() => setIsMobileMenuOpen(false)} className={`px-4 py-3 text-lg font-medium rounded-lg transition-colors ${isActive('/news') ? 'bg-stone-50 text-accent' : 'hover:bg-stone-50'}`}>News</Link>
-              <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className={`px-4 py-3 text-lg font-medium rounded-lg transition-colors ${isActive('/contact') ? 'bg-stone-50 text-accent' : 'hover:bg-stone-50'}`}>Contact</Link>
-              <Link 
+            <nav aria-label="Mobile Navigation" className="flex flex-col px-4 py-5 gap-1.5">
+              {[...NAV_LINKS, ...MOBILE_EXTRA_LINKS].map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`px-4 py-3 text-base font-medium rounded-xl transition-colors ${active
+                      ? "bg-primary/5 text-accent font-semibold"
+                      : "text-foreground hover:bg-stone-100/80"
+                      }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <Link
                 href="/contact#tour"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-4 mx-4 bg-accent text-primary px-6 py-3 rounded-full text-center font-semibold hover:bg-accent/90 transition-colors shadow-md shadow-accent/20"
+                className="mt-3 mx-1 bg-accent text-primary px-6 py-3.5 rounded-full text-center font-semibold hover:bg-accent/90 transition-colors shadow-md shadow-accent/20 inline-flex items-center justify-center gap-2"
               >
-                Book a Tour
+                <span>Book a Tour</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </nav>
           </motion.div>
