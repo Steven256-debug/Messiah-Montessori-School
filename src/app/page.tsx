@@ -24,7 +24,8 @@ export default function Home() {
     "@type": "School",
     name: "Messiah Montessori School",
     url: "https://www.messiahmontessorigh.com",
-    logo: "https://www.messiahmontessorigh.com/gallery/school_group_4.jpg",
+    logo: "https://www.messiahmontessorigh.com/logo.png",
+    image: "https://www.messiahmontessorigh.com/gallery/school_group_4.jpg",
     description:
       "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
     address: {
