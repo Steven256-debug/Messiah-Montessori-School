@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "theme": "brand",
+  "shape": "Split Studio",
+  "axes": "light/roman-serif/warm",
+  "hero": "Stage",
+  "nav": "three-part bar",
+  "footer": "mast",
+  "imagery": "enhanced local campus photos (8 webp + crest)",
+  "entry": "/",
+  "fingerprint": "Left-aligned|Asymmetric spans|Hairline|Solid|Tightly cropped|Arc scroll settle",
+  "sections": [
+   "Stage Hero",
+   "Mission & Figures",
+   "Offerings Grid",
+   "Pathway Table",
+   "Campus Showcase",
+   "Visit CTA"
+  ],
+  "signature": "framed courtyard photography with Arc-style scroll settle",
+  "prompt": "Messiah Montessori School full redesign",
+  "date": "2026-11-27"
+ }
+]

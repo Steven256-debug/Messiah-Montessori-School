@@ -1,0 +1,116 @@
+@theme static {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: clamp(2.125rem, 2.5vw + 1rem, 3.25rem);
+  --text-display-s: clamp(2.25rem, 3.6vw + 0.5rem, 3.625rem);
+  --text-display: clamp(2.65rem, 4.2vw + 0.75rem, 4.5rem);
+  --text-section: clamp(2.125rem, 2.5vw + 1rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.5625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(52% 0.19 27);
+  --color-success: oklch(46% 0.12 150);
+  --color-error-bg: oklch(96.5% 0.02 27);
+  --color-success-bg: oklch(95.5% 0.024 150);
+  --color-paper: oklch(98.43% 0.0055 106.5);
+  --color-paper-2: oklch(95.6% 0.011 112);
+  --color-paper-3: oklch(92.6% 0.016 125);
+  --color-surface: oklch(99.3% 0.005 106.5);
+  --color-ink: oklch(31.5% 0.036 250);
+  --color-ink-2: oklch(44% 0.032 175);
+  --color-muted: oklch(51.5% 0.025 158);
+  --color-rule: oklch(86.5% 0.018 140);
+  --color-primary: oklch(43.88% 0.0708 158);
+  --color-primary-deep: oklch(29.5% 0.056 158);
+  --color-primary-ink: oklch(97.5% 0.007 106.5);
+  --color-primary-soft: oklch(93.8% 0.024 158);
+  --color-accent: oklch(73.41% 0.1282 74.7);
+  --color-accent-hover: oklch(77.5% 0.132 74.7);
+  --color-accent-ink: oklch(26.5% 0.06 158);
+  --color-accent-text: oklch(47.5% 0.118 70);
+  --color-accent-soft: oklch(94.8% 0.032 82);
+  --color-focus: oklch(43.88% 0.095 158);
+  --color-focus-on-dark: oklch(82% 0.145 78);
+  --color-stage-creche: oklch(94.6% 0.02 158);
+  --color-stage-nursery: oklch(94.8% 0.026 148);
+  --color-stage-primary: oklch(95.6% 0.036 84);
+  --color-stage-jhs: oklch(94.2% 0.024 225);
+  --color-stage-jhs-ink: oklch(38% 0.095 235);
+  --color-whatsapp: oklch(48.5% 0.14 151);
+  --color-whatsapp-hover: oklch(41.5% 0.135 151);
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-outlier: var(--font-display);
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px -2px oklch(29% 0.04 158 / 0.07);
+  --shadow-elevated: 0 10px 22px -6px oklch(29% 0.05 158 / 0.12);
+  --shadow-sheet: 0 4px 16px -4px oklch(29% 0.04 158 / 0.08);
+  --tracking-display: -0.025em;
+}
+
+:root {
+  color-scheme: light;
+  --display-weight: 700;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-reveal: 900ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+  --rule-hair: 1px;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 16px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}

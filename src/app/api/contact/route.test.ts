@@ -1,8 +1,11 @@
-import { POST } from './route';
-import { Resend } from 'resend';
+/**
+ * @jest-environment node
+ */
+import { POST } from "./route";
+import { Resend } from "resend";
 
 // Mock the Resend module
-jest.mock('resend', () => {
+jest.mock("resend", () => {
   const mResend = {
     emails: {
       send: jest.fn(),
@@ -11,115 +14,199 @@ jest.mock('resend', () => {
   return { Resend: jest.fn(() => mResend) };
 });
 
-const createRequest = (body: Record<string, unknown> | string, headers = new Headers()) => {
-  return new Request('http://localhost/api/contact', {
-    method: 'POST',
+const createRequest = (
+  body: Record<string, unknown> | string,
+  headers = new Headers({ "x-real-ip": "203.0.113.10" })
+) => {
+  return new Request("http://localhost/api/contact", {
+    method: "POST",
     headers,
-    body: typeof body === 'string' ? body : JSON.stringify(body),
+    body: typeof body === "string" ? body : JSON.stringify(body),
   });
 };
 
-describe('POST /api/contact', () => {
+describe("POST /api/contact", () => {
   let resendMock: { emails: { send: jest.Mock } };
+  let ipCounter = 1;
+
+  const uniqueIpHeaders = () =>
+    new Headers({ "x-real-ip": `198.51.100.${ipCounter++}` });
 
   beforeEach(() => {
     jest.clearAllMocks();
-    resendMock = new Resend();
+    resendMock = new Resend() as unknown as { emails: { send: jest.Mock } };
   });
 
-  it('should send an email and return 200 on valid delivery', async () => {
-    resendMock.emails.send.mockResolvedValueOnce({ data: { id: '123' }, error: null });
-
-    const req = createRequest({
-      name: 'John Doe',
-      email: 'john@example.com',
-      subject: 'Test Subject',
-      message: 'Hello, this is a test.',
+  it("should send an email and return 200 on valid delivery", async () => {
+    resendMock.emails.send.mockResolvedValueOnce({
+      data: { id: "123" },
+      error: null,
     });
+
+    const req = createRequest(
+      {
+        name: "Kwame Mensah",
+        email: "kwame@example.com",
+        subject: "Test Subject",
+        message: "Hello, this is a test.",
+      },
+      uniqueIpHeaders()
+    );
 
     const response = await POST(req);
     const json = await response.json();
 
     expect(response.status).toBe(200);
-    expect(json.message).toBe('Message sent successfully!');
+    expect(json.message).toBe("Message sent successfully!");
     expect(resendMock.emails.send).toHaveBeenCalledTimes(1);
   });
 
-  it('should return 400 for malformed JSON', async () => {
-    const req = createRequest('{ invalid json ');
+  it("should escape HTML/XSS payloads and strip CRLF from subject", async () => {
+    resendMock.emails.send.mockResolvedValueOnce({
+      data: { id: "456" },
+      error: null,
+    });
+
+    const req = createRequest(
+      {
+        name: "<script>alert(1)</script> Ama",
+        email: "ama@example.com",
+        subject: "Tour\r\nBcc: attacker@evil.com",
+        message: 'Line 1\n<img src=x onerror="steal()">',
+      },
+      uniqueIpHeaders()
+    );
+
+    const response = await POST(req);
+    expect(response.status).toBe(200);
+
+    const payload = resendMock.emails.send.mock.calls[0][0];
+    expect(payload.subject).toBe(
+      "New Contact Form Submission: Tour Bcc: attacker@evil.com"
+    );
+    expect(payload.html).not.toContain("<script>");
+    expect(payload.html).not.toContain("<img");
+    expect(payload.html).toContain("&lt;script&gt;alert(1)&lt;/script&gt; Ama");
+    expect(payload.html).toContain(
+      "Line 1<br/>&lt;img src=x onerror=&quot;steal()&quot;&gt;"
+    );
+  });
+
+  it("should return 400 for malformed JSON", async () => {
+    const req = createRequest("{ invalid json ", uniqueIpHeaders());
 
     const response = await POST(req);
     const json = await response.json();
 
     expect(response.status).toBe(400);
-    expect(json.error).toBe('Malformed JSON payload.');
+    expect(json.error).toBe("Malformed JSON payload.");
   });
 
-  it('should return 400 if fields are missing', async () => {
-    const req = createRequest({
-      name: 'John Doe',
-      // Missing email, subject, message
-    });
+  it("should return 400 if fields are missing or non-string", async () => {
+    const req = createRequest(
+      {
+        name: "Kwame Mensah",
+        email: "kwame@example.com",
+        subject: ["array"],
+        message: 123,
+      },
+      uniqueIpHeaders()
+    );
 
     const response = await POST(req);
     const json = await response.json();
 
     expect(response.status).toBe(400);
-    expect(json.error).toBe('All fields are required.');
+    expect(json.error).toBe("All fields are required.");
   });
 
-  it('should return 400 for invalid email', async () => {
-    const req = createRequest({
-      name: 'John Doe',
-      email: 'not-an-email',
-      subject: 'Test',
-      message: 'Hello',
-    });
+  it("should return 400 for oversized fields", async () => {
+    const req = createRequest(
+      {
+        name: "Kwame Mensah",
+        email: "kwame@example.com",
+        subject: "General Inquiry",
+        message: "x".repeat(4001),
+      },
+      uniqueIpHeaders()
+    );
 
     const response = await POST(req);
     const json = await response.json();
 
     expect(response.status).toBe(400);
-    expect(json.error).toBe('Invalid email address.');
+    expect(json.error).toBe(
+      "One or more fields exceed the allowed character limit."
+    );
   });
 
-  it('should return 500 on provider failure', async () => {
-    resendMock.emails.send.mockResolvedValueOnce({ data: null, error: new Error('Provider error') });
+  it("should return 400 for invalid email", async () => {
+    const req = createRequest(
+      {
+        name: "Kwame Mensah",
+        email: "not-an-email",
+        subject: "Test",
+        message: "Hello",
+      },
+      uniqueIpHeaders()
+    );
 
-    const req = createRequest({
-      name: 'Jane Doe',
-      email: 'jane@example.com',
-      subject: 'Test Subject',
-      message: 'Hello',
+    const response = await POST(req);
+    const json = await response.json();
+
+    expect(response.status).toBe(400);
+    expect(json.error).toBe("Invalid email address.");
+  });
+
+  it("should return 500 on provider failure", async () => {
+    resendMock.emails.send.mockResolvedValueOnce({
+      data: null,
+      error: new Error("Provider error"),
     });
+
+    const req = createRequest(
+      {
+        name: "Abena Mensah",
+        email: "abena@example.com",
+        subject: "Test Subject",
+        message: "Hello",
+      },
+      uniqueIpHeaders()
+    );
 
     const response = await POST(req);
     const json = await response.json();
 
     expect(response.status).toBe(500);
-    expect(json.error).toBe('Failed to send message. Please try again later.');
+    expect(json.error).toBe("Failed to send message. Please try again later.");
   });
 
-  it('should apply rate limiting', async () => {
-    resendMock.emails.send.mockResolvedValue({ data: { id: '123' }, error: null });
-
-    const makeReq = () => createRequest({
-      name: 'Rate Limit',
-      email: 'limit@example.com',
-      subject: 'Test',
-      message: 'Test',
+  it("should apply rate limiting", async () => {
+    resendMock.emails.send.mockResolvedValue({
+      data: { id: "123" },
+      error: null,
     });
 
-    // Make 3 requests (limit)
+    const fixedHeaders = new Headers({ "x-real-ip": "198.51.100.250" });
+    const makeReq = () =>
+      createRequest(
+        {
+          name: "Rate Limit",
+          email: "limit@example.com",
+          subject: "Test",
+          message: "Test",
+        },
+        fixedHeaders
+      );
+
     await POST(makeReq());
     await POST(makeReq());
     await POST(makeReq());
 
-    // 4th request should fail
     const response = await POST(makeReq());
     const json = await response.json();
 
     expect(response.status).toBe(429);
-    expect(json.error).toBe('Too many requests. Please try again later.');
+    expect(json.error).toBe("Too many requests. Please try again later.");
   });
 });

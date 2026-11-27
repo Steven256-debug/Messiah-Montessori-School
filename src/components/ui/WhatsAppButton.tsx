@@ -3,9 +3,10 @@
 import { MessageCircle } from "lucide-react";
 
 export function WhatsAppButton() {
-  // Pre-filled message
-  const message = encodeURIComponent("Hello Messiah Montessori! I would like to make an inquiry.");
-  const phoneNumber = "233243763525"; // GH number format without +
+  const message = encodeURIComponent(
+    "Hello Messiah Montessori! I would like to make an inquiry."
+  );
+  const phoneNumber = "233243763525";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
   return (
@@ -13,11 +14,11 @@ export function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center p-3.5 bg-[#25D366] text-white rounded-full shadow-lg hover:bg-[#20bd5a] hover:scale-110 active:scale-95 transition-all duration-300 group"
+      className="group fixed bottom-6 right-6 z-[var(--z-sticky)] grid h-12 w-12 place-items-center rounded-full bg-whatsapp text-primary-ink shadow-[var(--shadow-card)] transition-[background-color,transform] duration-[var(--dur-short)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-whatsapp-hover active:translate-y-0 motion-reduce:transition-none"
       aria-label="Chat on WhatsApp"
     >
-      <MessageCircle className="w-7 h-7" />
-      <span className="absolute right-full mr-4 bg-white text-stone-800 text-sm font-medium py-1 px-3 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap hidden sm:block">
+      <MessageCircle className="h-6 w-6" aria-hidden="true" />
+      <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg border border-rule bg-surface px-3 py-1.5 text-sm font-semibold text-ink opacity-0 shadow-[var(--shadow-card)] transition-opacity duration-[var(--dur-micro)] group-hover:opacity-100 group-hover:delay-[850ms] group-focus-visible:opacity-100 group-focus-visible:delay-0 sm:block motion-reduce:transition-none">
         Chat with us
       </span>
     </a>

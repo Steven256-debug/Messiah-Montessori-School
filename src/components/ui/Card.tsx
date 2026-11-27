@@ -1,43 +1,57 @@
-"use client";
-
-import { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import type { ReactNode } from "react";
+import Image, { type StaticImageData } from "next/image";
 
 interface CardProps {
   title: string;
   description: string;
-  image?: string;
+  image?: StaticImageData | string;
+  imageAlt?: string;
+  objectPosition?: string;
   children?: ReactNode;
   className?: string;
-  delay?: number;
 }
 
-const Card = ({ title, description, image, children, className = "", delay = 0 }: CardProps) => {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, delay }}
-      className={`group flex flex-col bg-white/60 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg border border-white/50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 ${className}`}
-    >
-      {image && (
-        <div className="h-56 overflow-hidden bg-stone-100 relative">
-          <img 
-            src={image} 
-            alt={title} 
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-          />
-          <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500" />
-        </div>
-      )}
-      <div className="p-8 flex-1 flex flex-col bg-white">
-        <h3 className="text-2xl font-serif text-primary mb-3">{title}</h3>
-        <p className="text-foreground/70 mb-6 leading-relaxed flex-1 font-light">{description}</p>
-        {children && <div className="mt-auto pt-4 border-t border-stone-50">{children}</div>}
-      </div>
-    </motion.div>
-  );
-};
+export default function Card({
+  title,
+  description,
+  image,
+  imageAlt,
+  objectPosition = "50% 35%",
+  children,
+  className = "",
+}: CardProps) {
+  const isStatic = image !== undefined && typeof image !== "string";
 
-export default Card;
+  return (
+    <article
+      data-reveal="card"
+      className={`flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)] ${className}`}
+    >
+      {image ? (
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper-2">
+          <div data-reveal="image" className="relative h-full w-full">
+            <Image
+              src={image}
+              alt={imageAlt || title}
+              fill
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+              quality={90}
+              placeholder={isStatic ? "blur" : "empty"}
+              className="object-cover"
+              style={{ objectPosition }}
+            />
+          </div>
+        </div>
+      ) : null}
+      <div className="flex flex-1 flex-col p-7 sm:p-8">
+        <h3 className="font-display text-2xl font-bold text-primary">{title}</h3>
+        <p className="mt-3 flex-1 text-base leading-relaxed text-ink-2">
+          {description}
+        </p>
+        {children ? (
+          <div className="mt-6 border-t border-rule/70 pt-5">{children}</div>
+        ) : null}
+      </div>
+    </article>
+  );
+}

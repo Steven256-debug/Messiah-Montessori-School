@@ -1,9 +1,16 @@
 "use client";
 
 import Hero from "@/components/Hero";
-import { FadeIn } from "@/components/ui/FadeIn";
+import { ScrollImage } from "@/components/ui/ScrollImage";
+import { CAMPUS_MEDIA } from "@/lib/media";
 import { MapPin, Phone, Clock, Mail, Globe } from "lucide-react";
-import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  YouTubeIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+} from "@/components/SocialIcons";
 import { useState } from "react";
 
 export default function Contact() {
@@ -17,7 +24,9 @@ export default function Contact() {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
     const { id, value } = e.target;
     setFormData((prev) => ({ ...prev, [id]: value }));
   };
@@ -44,155 +53,297 @@ export default function Contact() {
       }
 
       setSubmitStatus("success");
-      setFormData({ name: "", email: "", subject: "Schedule an Observation/Tour", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        subject: "Schedule an Observation/Tour",
+        message: "",
+      });
     } catch (error) {
       setSubmitStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "An unexpected error occurred.");
+      setErrorMessage(
+        error instanceof Error ? error.message : "An unexpected error occurred."
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Hero 
-        title="Contact Us" 
-        subtitle="We look forward to connecting with your family."
-        imageUrl="/gallery/school_fountain_new.jpg"
+    <div className="flex flex-col">
+      <Hero
+        title="Contact Us"
+        subtitle="Schedule a campus observation or speak directly with our admissions office in Manso-Antoakrom."
+        image={CAMPUS_MEDIA.fountainStudents.src}
+        imageAlt={CAMPUS_MEDIA.fountainStudents.alt}
+        objectPosition={CAMPUS_MEDIA.fountainStudents.objectPosition}
       />
-      
-      <main className="flex-grow py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
-        
-        {/* Contact Information */}
-        <div className="lg:col-span-5">
-          <FadeIn>
-            <h2 className="font-serif text-4xl text-primary mb-6">Get in Touch</h2>
-            <p className="text-foreground/70 text-lg font-light leading-relaxed mb-12">
-              Whether you are inquiring about our admissions process, wish to schedule an observation, or have general questions, our administration team is here to assist you.
-            </p>
 
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-accent/10 rounded-full text-accent">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary text-lg">Location</h3>
-                  <p className="text-foreground/70 mt-1">Manso-Antoakrom, Ghana</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-accent/10 rounded-full text-accent">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary text-lg">Phone</h3>
-                  <p className="mt-1">
-                    <a href="tel:0243763525" className="block text-foreground/70 hover:text-accent transition-colors">024 376 352 5</a>
-                    <a href="tel:0552675206" className="block text-foreground/70 hover:text-accent transition-colors mt-1">055 267 520 6</a>
-                    <a href="https://wa.me/233243763525" target="_blank" rel="noopener noreferrer" className="inline-flex items-center mt-3 text-accent hover:text-primary transition-colors font-medium text-sm">
-                      <WhatsAppIcon className="w-4 h-4 mr-1.5" /> Message on WhatsApp
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-accent/10 rounded-full text-accent">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary text-lg">Email</h3>
-                  <p className="mt-1">
-                    <a href="mailto:messiahms18@gmail.com" className="block text-foreground/70 hover:text-accent transition-colors">messiahms18@gmail.com</a>
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-accent/10 rounded-full text-accent">
-                  <Globe className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary text-lg">Social Media</h3>
-                  <div className="mt-2 flex flex-col gap-2">
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <FacebookIcon className="w-4 h-4 mr-2" /> Messiah Montessori School
-                    </a>
-                    <a href="https://www.instagram.com/MessiahMontessoriSchool" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <InstagramIcon className="w-4 h-4 mr-2" /> MessiahMontessoriSchool
-                    </a>
-                    <a href="https://www.youtube.com/results?search_query=Messiah+Montessori+School" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <YouTubeIcon className="w-4 h-4 mr-2" /> Messiah Montessori School
-                    </a>
-                    <a href="https://www.tiktok.com/@messiah_montessori" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-foreground/70 hover:text-accent transition-colors">
-                      <TikTokIcon className="w-4 h-4 mr-2" /> messiah_montessori
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-accent/10 rounded-full text-accent">
-                  <Clock className="w-6 h-6" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-primary text-lg">Office Hours</h3>
-                  <p className="text-foreground/70 mt-1">Monday - Friday<br/>7:30 AM - 4:00 PM</p>
-                </div>
-              </div>
+      <section className="bg-paper py-20 md:py-28">
+        <div className="mms-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Contact Information & Campus Preview */}
+          <div className="space-y-10 lg:col-span-5">
+            <div data-reveal="heading">
+              <h2 className="font-display font-bold text-primary">
+                Get in Touch
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-2 sm:text-lg">
+                Whether you are inquiring about our admissions process, wish to
+                schedule an observation, or have general questions, our
+                administration team is ready to help.
+              </p>
             </div>
-          </FadeIn>
-        </div>
 
-        {/* Contact Form */}
-        <div className="lg:col-span-7" id="tour">
-          <FadeIn delay={0.2} direction="left">
-            <div className="bg-white p-10 md:p-12 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100">
-              <h3 className="text-3xl font-serif text-primary mb-2">Send a Message</h3>
-              <p className="text-stone-500 mb-8 font-light">Fill out the form below and we will get back to you shortly.</p>
-              
-              {submitStatus === "success" && (
-                <div className="mb-6 p-4 bg-green-50 text-green-700 rounded-xl border border-green-200">
-                  Thank you! Your message has been sent successfully. We will get back to you soon.
-                </div>
-              )}
+            <dl className="divide-y divide-rule border-y border-rule">
+              <div className="flex items-start gap-3.5 py-5">
+                <dt className="sr-only">Location</dt>
+                <MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <dd>
+                  <p className="font-semibold text-primary">Location</p>
+                  <p className="mt-1 text-sm text-ink-2">
+                    Manso-Antoakrom, Ashanti Region, Ghana
+                  </p>
+                </dd>
+              </div>
 
-              {submitStatus === "error" && (
-                <div className="mb-6 p-4 bg-red-50 text-red-700 rounded-xl border border-red-200">
-                  {errorMessage}
-                </div>
-              )}
+              <div className="flex items-start gap-3.5 py-5">
+                <dt className="sr-only">Phone and WhatsApp</dt>
+                <Phone className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <dd>
+                  <p className="font-semibold text-primary">Phone</p>
+                  <div className="mt-1 flex flex-col gap-1 text-sm text-ink-2">
+                    <a
+                      href="tel:0243763525"
+                      className="w-fit transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      024 376 352 5
+                    </a>
+                    <a
+                      href="tel:0552675206"
+                      className="w-fit transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      055 267 520 6
+                    </a>
+                    <a
+                      href="https://wa.me/233243763525"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex w-fit items-center gap-2 font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                      <span>Message on WhatsApp</span>
+                    </a>
+                  </div>
+                </dd>
+              </div>
 
-              <form className="space-y-6" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="flex items-start gap-3.5 py-5">
+                <dt className="sr-only">Email</dt>
+                <Mail className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <dd>
+                  <p className="font-semibold text-primary">Email</p>
+                  <a
+                    href="mailto:messiahms18@gmail.com"
+                    className="mt-1 block w-fit text-sm text-ink-2 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                  >
+                    messiahms18@gmail.com
+                  </a>
+                </dd>
+              </div>
+
+              <div className="flex items-start gap-3.5 py-5">
+                <dt className="sr-only">Office Hours</dt>
+                <Clock className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <dd>
+                  <p className="font-semibold text-primary">Office Hours</p>
+                  <p className="mt-1 text-sm text-ink-2">
+                    Monday to Friday, 7:30 AM to 4:00 PM
+                  </p>
+                </dd>
+              </div>
+
+              <div className="flex items-start gap-3.5 py-5">
+                <dt className="sr-only">Social Media</dt>
+                <Globe className="mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <dd>
+                  <p className="font-semibold text-primary">Social Media</p>
+                  <div className="mt-2 flex flex-col gap-2 text-sm text-ink-2">
+                    <a
+                      href="https://www.facebook.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      <FacebookIcon className="h-4 w-4 shrink-0" />
+                      <span>Messiah Montessori School</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/MessiahMontessoriSchool"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      <InstagramIcon className="h-4 w-4 shrink-0" />
+                      <span>MessiahMontessoriSchool</span>
+                    </a>
+                    <a
+                      href="https://www.youtube.com/results?search_query=Messiah+Montessori+School"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      <YouTubeIcon className="h-4 w-4 shrink-0" />
+                      <span>Messiah Montessori School</span>
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@messiah_montessori"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 transition-colors duration-[var(--dur-short)] hover:text-accent-text motion-reduce:transition-none"
+                    >
+                      <TikTokIcon className="h-4 w-4 shrink-0" />
+                      <span>messiah_montessori</span>
+                    </a>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+
+            <ScrollImage
+              src={CAMPUS_MEDIA.bus.src}
+              alt={CAMPUS_MEDIA.bus.alt}
+              caption="Campus bus transport serves Manso-Antoakrom and surrounding towns."
+              objectPosition={CAMPUS_MEDIA.bus.objectPosition}
+              aspectClassName="aspect-[4/3]"
+              sizes="(min-width: 1024px) 38vw, 100vw"
+            />
+          </div>
+
+          {/* Contact Form */}
+          <div className="lg:col-span-7" id="tour">
+            <div
+              data-reveal="card"
+              className="rounded-[var(--radius-card)] bg-surface p-8 shadow-[var(--shadow-card)] sm:p-10 md:p-12"
+            >
+              <h2 className="font-display font-bold text-primary">
+                Send a Message
+              </h2>
+              <p className="mt-2 text-base text-muted">
+                Complete the inquiry form below and our office will respond
+                within one school day.
+              </p>
+
+              <div className="mt-6 min-h-[1lh]" aria-live="polite">
+                {submitStatus === "success" ? (
+                  <div className="rounded-xl border border-success/35 bg-success-bg p-4 text-sm font-semibold text-success">
+                    Thank you! Your message has been sent successfully. We will
+                    get back to you soon.
+                  </div>
+                ) : null}
+
+                {submitStatus === "error" ? (
+                  <div className="rounded-xl border border-error/35 bg-error-bg p-4 text-sm font-semibold text-error">
+                    {errorMessage}
+                  </div>
+                ) : null}
+              </div>
+
+              <form className="mt-6 space-y-6" onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-primary mb-2">Full Name</label>
-                    <input type="text" id="name" required value={formData.name} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="Jane Doe" />
+                    <label
+                      htmlFor="name"
+                      className="mb-2 block text-sm font-semibold text-primary"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      autoComplete="name"
+                      required
+                      maxLength={120}
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Kwame Mensah"
+                      className="min-h-12 w-full rounded-xl border border-muted bg-paper px-4 py-3 text-base text-ink placeholder:text-muted outline-2 -outline-offset-3 outline-transparent transition-[background-color,border-color] duration-[var(--dur-short)] hover:bg-paper-2 focus-visible:border-primary focus-visible:outline-focus motion-reduce:transition-none"
+                    />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-primary mb-2">Email Address</label>
-                    <input type="email" id="email" required value={formData.email} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all" placeholder="jane@example.com" />
+                    <label
+                      htmlFor="email"
+                      className="mb-2 block text-sm font-semibold text-primary"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      autoComplete="email"
+                      required
+                      maxLength={254}
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="name@example.com"
+                      className="min-h-12 w-full rounded-xl border border-muted bg-paper px-4 py-3 text-base text-ink placeholder:text-muted outline-2 -outline-offset-3 outline-transparent transition-[background-color,border-color] duration-[var(--dur-short)] hover:bg-paper-2 focus-visible:border-primary focus-visible:outline-focus motion-reduce:transition-none"
+                    />
                   </div>
                 </div>
+
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium text-primary mb-2">Inquiry Type</label>
-                  <select id="subject" value={formData.subject} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all text-stone-700">
+                  <label
+                    htmlFor="subject"
+                    className="mb-2 block text-sm font-semibold text-primary"
+                  >
+                    Inquiry Type
+                  </label>
+                  <select
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    className="min-h-12 w-full rounded-xl border border-muted bg-paper px-4 py-3 text-base text-ink outline-2 -outline-offset-3 outline-transparent transition-[background-color,border-color] duration-[var(--dur-short)] hover:bg-paper-2 focus-visible:border-primary focus-visible:outline-focus motion-reduce:transition-none"
+                  >
                     <option>Schedule an Observation/Tour</option>
                     <option>Admissions Question</option>
                     <option>General Inquiry</option>
                   </select>
                 </div>
+
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-primary mb-2">Message</label>
-                  <textarea id="message" required rows={5} value={formData.message} onChange={handleChange} className="w-full px-5 py-3 bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all resize-none" placeholder="How can we assist you?"></textarea>
+                  <label
+                    htmlFor="message"
+                    className="mb-2 block text-sm font-semibold text-primary"
+                  >
+                    Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    rows={5}
+                    maxLength={4000}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Share your child’s age level or preferred visit date."
+                    className="min-h-32 w-full resize-y rounded-xl border border-muted bg-paper px-4 py-3 text-base text-ink placeholder:text-muted outline-2 -outline-offset-3 outline-transparent transition-[background-color,border-color] duration-[var(--dur-short)] hover:bg-paper-2 focus-visible:border-primary focus-visible:outline-focus motion-reduce:transition-none"
+                  />
                 </div>
-                <button type="submit" disabled={isSubmitting} className="w-full bg-primary text-white font-medium py-4 rounded-xl hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 text-lg disabled:opacity-70 disabled:cursor-not-allowed">
-                  {isSubmitting ? "Sending..." : "Submit Request"}
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-8 py-3.5 text-base font-semibold text-accent-ink shadow-[var(--shadow-card)] transition-[background-color,transform] duration-[var(--dur-short)] ease-[var(--ease-out)] hover:bg-accent-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 motion-reduce:transition-none"
+                >
+                  {isSubmitting ? "Sending…" : "Submit Request"}
                 </button>
               </form>
             </div>
-          </FadeIn>
+          </div>
         </div>
-
-      </main>
+      </section>
     </div>
   );
 }

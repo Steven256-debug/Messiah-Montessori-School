@@ -1,7 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface FadeInProps {
   children: ReactNode;
@@ -10,35 +7,25 @@ interface FadeInProps {
   className?: string;
 }
 
-export function FadeIn({ children, delay = 0, direction = "up", className = "" }: FadeInProps) {
-  const directions = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { x: 40, y: 0 },
-    right: { x: -40, y: 0 },
-    none: { x: 0, y: 0 },
-  };
+/**
+ * Progressive reveal wrapper hooked into ScrollMotionProvider (Web Animations API),
+ * keeping SSR content visible at rest without JavaScript.
+ */
+export function FadeIn({
+  children,
+  delay,
+  direction = "up",
+  className = "",
+}: FadeInProps) {
+  const role = direction === "none" ? "panel" : "card";
 
   return (
-    <motion.div
-      initial={{ 
-        opacity: 0, 
-        ...directions[direction] 
-      }}
-      whileInView={{ 
-        opacity: 1, 
-        x: 0, 
-        y: 0 
-      }}
-      viewport={{ once: true, margin: "0px" }}
-      transition={{
-        duration: 0.7,
-        delay: delay,
-        ease: [0.21, 0.47, 0.32, 0.98], // Custom ease-out cubic for premium feel
-      }}
+    <div
+      data-reveal={role}
+      data-reveal-delay={delay !== undefined ? Math.round(delay * 1000) : undefined}
       className={className}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
