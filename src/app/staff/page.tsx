@@ -126,7 +126,7 @@ export default function Staff() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {GUIDE_PROFILES.map((member, idx) => (
               <FadeIn key={member.name} delay={idx * 0.08}>
-                <article className="h-full flex flex-col rounded-3xl border border-stone-200/80 bg-[#fafaf7] p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg">
+                <article className="glass-surface h-full flex flex-col rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
                   <div className="flex items-center gap-4">
                     <div
                       aria-hidden="true"

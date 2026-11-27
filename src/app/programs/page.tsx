@@ -103,7 +103,7 @@ export default function Programs() {
               const Icon = lesson.icon;
               return (
                 <FadeIn key={lesson.title} delay={idx * 0.08}>
-                  <article className="h-full flex flex-col rounded-3xl border border-stone-200/80 bg-[#fafaf7] p-7 sm:p-8 shadow-sm hover:border-primary/30 transition-colors">
+                  <article className="glass-surface h-full flex flex-col rounded-3xl p-7 sm:p-8 hover:-translate-y-1 transition-all duration-300">
                     <div className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15 text-accent">
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
@@ -154,7 +154,7 @@ export default function Programs() {
 
           <div className="space-y-8 lg:col-span-7">
             <FadeIn delay={0.1}>
-              <figure className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-md">
+              <figure className="glass-surface overflow-hidden rounded-3xl">
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src="/gallery/swimming_pool.jpg"
@@ -168,7 +168,7 @@ export default function Programs() {
               </figure>
             </FadeIn>
             <FadeIn delay={0.18}>
-              <figure className="overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-md">
+              <figure className="glass-surface overflow-hidden rounded-3xl">
                 <div className="aspect-[16/9] overflow-hidden">
                   <img
                     src="/gallery/school_bus_new.jpg"

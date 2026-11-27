@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 
 type StageId = "creche" | "nursery" | "primary" | "jhs";
@@ -14,9 +15,8 @@ interface AcademicStage {
   description: string;
   environmentLead: string;
   highlights: readonly string[];
-  surfaceClass: string;
+  tintClass: string;
   activeBorderClass: string;
-  titleClass: string;
   activeButtonClass: string;
 }
 
@@ -35,9 +35,8 @@ const ACADEMIC_STAGES: readonly AcademicStage[] = [
       "Uncluttered floor space supporting gross and fine motor development",
       "Warm spoken language, rhythmic song, and responsive caregiver guidance",
     ],
-    surfaceClass: "bg-[#f3f6f4]",
-    activeBorderClass: "border-primary",
-    titleClass: "text-primary",
+    tintClass: "bg-emerald-50/45",
+    activeBorderClass: "ring-2 ring-primary border-primary/40",
     activeButtonClass: "bg-primary text-white",
   },
   {
@@ -54,9 +53,8 @@ const ACADEMIC_STAGES: readonly AcademicStage[] = [
       "Montessori sensorial apparatus isolating dimension, texture, color, and sound",
       "Phonetic language immersion and concrete numeral work with beads and rods",
     ],
-    surfaceClass: "bg-[#edf5ef]",
-    activeBorderClass: "border-primary",
-    titleClass: "text-primary",
+    tintClass: "bg-teal-50/45",
+    activeBorderClass: "ring-2 ring-primary border-primary/40",
     activeButtonClass: "bg-primary text-white",
   },
   {
@@ -73,9 +71,8 @@ const ACADEMIC_STAGES: readonly AcademicStage[] = [
       "Structured reading, clear writing, and analytical mathematics problem-solving",
       "Guided progression from concrete materials to confident abstract reasoning",
     ],
-    surfaceClass: "bg-[#fcf6eb]",
-    activeBorderClass: "border-accent",
-    titleClass: "text-primary",
+    tintClass: "bg-amber-50/50",
+    activeBorderClass: "ring-2 ring-accent border-accent/50",
     activeButtonClass: "bg-accent text-primary",
   },
   {
@@ -92,9 +89,8 @@ const ACADEMIC_STAGES: readonly AcademicStage[] = [
       "Student leadership responsibilities across campus life and peer mentorship",
       "Moral reflection, self-discipline, and steady readiness for senior education",
     ],
-    surfaceClass: "bg-[#f4f5f7]",
-    activeBorderClass: "border-primary",
-    titleClass: "text-primary",
+    tintClass: "bg-stone-100/50",
+    activeBorderClass: "ring-2 ring-primary border-primary/40",
     activeButtonClass: "bg-primary text-white",
   },
 ];
@@ -108,16 +104,21 @@ export function ProgramStages() {
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {ACADEMIC_STAGES.map((stage) => {
+        {ACADEMIC_STAGES.map((stage, idx) => {
           const isSelected = stage.id === activeStage.id;
 
           return (
-            <article
+            <motion.article
               key={stage.id}
-              className={`flex h-full flex-col rounded-3xl border-2 p-7 transition-all duration-300 ${stage.surfaceClass
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              className={`glass-surface flex h-full flex-col rounded-3xl p-7 transition-all duration-300 ${stage.tintClass
                 } ${isSelected
-                  ? `${stage.activeBorderClass} shadow-lg -translate-y-0.5`
-                  : "border-stone-200/80 shadow-sm hover:-translate-y-0.5 hover:border-primary/40"
+                  ? `${stage.activeBorderClass} shadow-xl -translate-y-0.5`
+                  : "hover:shadow-lg"
                 }`}
             >
               <div className="flex items-baseline justify-between gap-3">
@@ -129,7 +130,7 @@ export function ProgramStages() {
                 </span>
               </div>
 
-              <h3 className={`mt-4 font-serif text-2xl font-bold ${stage.titleClass}`}>
+              <h3 className="mt-4 font-serif text-2xl font-bold text-primary">
                 {stage.title}
               </h3>
 
@@ -137,15 +138,15 @@ export function ProgramStages() {
                 {stage.description}
               </p>
 
-              <div className="mt-6 border-t border-stone-200/70 pt-5">
+              <div className="mt-6 border-t border-stone-200/60 pt-5">
                 <button
                   type="button"
                   onClick={() => setSelectedId(stage.id)}
                   aria-expanded={isSelected}
                   aria-controls="stage-focus-panel"
                   className={`inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${isSelected
-                    ? stage.activeButtonClass
-                    : "border border-stone-200 bg-white text-primary hover:border-primary"
+                      ? stage.activeButtonClass
+                      : "bg-white/75 border border-white/80 text-primary hover:bg-white"
                     }`}
                 >
                   <span>{isSelected ? "Showing focus areas" : `Explore ${stage.title}`}</span>
@@ -156,7 +157,7 @@ export function ProgramStages() {
                   />
                 </button>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>
@@ -164,9 +165,9 @@ export function ProgramStages() {
       <section
         id="stage-focus-panel"
         aria-live="polite"
-        className="rounded-3xl border border-stone-200/80 bg-white p-7 shadow-[0_12px_36px_rgba(44,94,67,0.06)] sm:p-10"
+        className="glass-surface rounded-3xl p-7 sm:p-10"
       >
-        <div className="flex flex-col gap-6 border-b border-stone-200 pb-7 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b border-stone-200/70 pb-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
               Stage Focus
@@ -193,8 +194,8 @@ export function ProgramStages() {
                   onClick={() => setSelectedId(stage.id)}
                   aria-pressed={isSelected}
                   className={`min-h-10 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${isSelected
-                    ? "bg-primary text-white shadow-sm"
-                    : "border border-stone-200 bg-[#fafaf7] text-foreground/75 hover:border-primary hover:text-primary"
+                      ? "bg-primary text-white shadow-sm"
+                      : "glass-surface-subtle text-foreground/75 hover:text-primary"
                     }`}
                 >
                   {stage.title}
@@ -204,24 +205,33 @@ export function ProgramStages() {
           </div>
         </div>
 
-        <ul className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {activeStage.highlights.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 rounded-2xl bg-[#fafaf7] border border-stone-200/60 p-5"
-            >
-              <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              <span className="text-[15px] leading-relaxed text-foreground/80 font-light">
-                {item}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <AnimatePresence mode="wait">
+          <motion.ul
+            key={activeStage.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-3"
+          >
+            {activeStage.highlights.map((item) => (
+              <li
+                key={item}
+                className="glass-surface-subtle flex items-start gap-3 rounded-2xl p-5"
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <span className="text-[15px] leading-relaxed text-foreground/80 font-light">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200 pt-6">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-stone-200/70 pt-6">
           <p className="text-sm text-stone-500">
             Day and Boarding enrollment options are guided individually with each family.
           </p>

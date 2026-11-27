@@ -19,12 +19,12 @@ function formatArticleDate(dateString: string): string {
   const isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateString.trim());
   const parsed = isoMatch
     ? new Date(
-        Date.UTC(
-          Number(isoMatch[1]),
-          Number(isoMatch[2]) - 1,
-          Number(isoMatch[3])
-        )
+      Date.UTC(
+        Number(isoMatch[1]),
+        Number(isoMatch[2]) - 1,
+        Number(isoMatch[3])
       )
+    )
     : new Date(dateString);
 
   if (Number.isNaN(parsed.getTime())) {
@@ -77,7 +77,7 @@ export default async function News() {
             const formattedDate = formatArticleDate(article.date);
             return (
               <FadeIn key={article.slug} delay={idx * 0.06}>
-                <article className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[0_8px_30px_rgba(44,94,67,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_40px_rgba(44,94,67,0.1)] md:flex-row">
+                <article className="glass-surface group flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(44,94,67,0.12)] md:flex-row">
                   {article.image ? (
                     <Link
                       href={`/news/${article.slug}`}

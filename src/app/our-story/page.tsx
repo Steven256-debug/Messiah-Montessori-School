@@ -117,7 +117,7 @@ export default function OurStory() {
             </div>
           </FadeIn>
           <FadeIn delay={0.12} className="lg:col-span-4">
-            <div className="rounded-3xl border border-stone-200/80 bg-[#fafaf7] p-7 sm:p-8 shadow-sm">
+            <div className="glass-surface rounded-3xl p-7 sm:p-8">
               <h2 className="font-serif text-2xl font-bold text-primary sm:text-[1.75rem]">
                 A community called &ldquo;Nyame mma&rdquo;
               </h2>
@@ -162,7 +162,7 @@ export default function OurStory() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {CORE_VALUES.map((value, idx) => (
             <FadeIn key={value.title} delay={idx * 0.08}>
-              <div className="h-full rounded-3xl border border-stone-200/80 bg-white p-8 shadow-sm hover:border-primary/30 transition-colors">
+              <div className="glass-surface h-full rounded-3xl p-8 hover:-translate-y-1 transition-all duration-300">
                 <span className="font-serif text-2xl font-bold text-accent">
                   {value.number}
                 </span>

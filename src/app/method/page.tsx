@@ -96,7 +96,7 @@ export default function MontessoriMethod() {
             </p>
 
             <div className="mt-10 grid grid-cols-1 gap-6 border-t border-stone-200 pt-8 sm:grid-cols-2">
-              <div className="rounded-2xl bg-stone-100/70 p-6">
+              <div className="glass-surface-subtle rounded-2xl p-6">
                 <h3 className="font-serif text-xl font-bold text-stone-600">
                   Traditional Model
                 </h3>
@@ -105,7 +105,7 @@ export default function MontessoriMethod() {
                   student to absorb the same lesson at the same pace.
                 </p>
               </div>
-              <div className="rounded-2xl bg-primary/5 border border-primary/15 p-6">
+              <div className="glass-surface rounded-2xl bg-primary/5 p-6">
                 <h3 className="font-serif text-xl font-bold text-primary">
                   Montessori Classroom
                 </h3>
@@ -156,7 +156,7 @@ export default function MontessoriMethod() {
             <ol className="space-y-5">
               {PRINCIPLES.map((item, idx) => (
                 <FadeIn key={item.number} delay={idx * 0.06}>
-                  <li className="flex items-start gap-5 rounded-3xl border border-stone-200/80 bg-[#fafaf7] p-6 sm:p-7 hover:border-primary/30 transition-colors">
+                  <li className="glass-surface flex items-start gap-5 rounded-3xl p-6 sm:p-7 hover:-translate-y-0.5 transition-all duration-300">
                     <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white font-serif text-lg font-bold text-accent shadow-xs">
                       {item.number}
                     </span>
@@ -216,7 +216,7 @@ export default function MontessoriMethod() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-6">
             {OUTCOME_HIGHLIGHTS.map((item, idx) => (
               <FadeIn key={item.title} delay={idx * 0.07}>
-                <div className="h-full rounded-3xl border border-stone-200/80 bg-white p-6 shadow-sm">
+                <div className="glass-surface h-full rounded-3xl p-6 hover:-translate-y-0.5 transition-transform duration-300">
                   <h3 className="font-serif text-xl font-bold text-primary">
                     {item.title}
                   </h3>

@@ -41,10 +41,11 @@ export function Header() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${isSolid
-        ? "bg-white/95 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_4px_24px_rgba(44,94,67,0.07)] text-foreground"
-        : "bg-gradient-to-b from-black/45 via-black/20 to-transparent border-transparent shadow-none text-white"
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+        isSolid
+          ? "bg-white/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/60 shadow-[0_8px_32px_rgba(44,94,67,0.08)] text-foreground"
+          : "bg-gradient-to-b from-black/45 via-black/20 to-transparent border-transparent shadow-none text-white"
+      }`}
     >
       <div className="w-full px-4 sm:px-6 lg:px-8 h-18 md:h-20 flex items-center justify-between gap-4">
         {/* Brand anchored cleanly to the left */}
@@ -53,7 +54,7 @@ export function Header() {
           className="flex items-center gap-2.5 group z-50 shrink-0"
           onClick={() => setIsMobileMenuOpen(false)}
         >
-          <div className="relative h-11 w-11 md:h-12 md:w-12 rounded-full bg-white p-0.5 shadow-sm ring-1 ring-black/5 overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative h-11 w-11 md:h-12 md:w-12 rounded-full bg-white/95 backdrop-blur-md p-0.5 shadow-sm ring-1 ring-white/80 overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/logo.png"
               alt="Messiah Montessori Logo"
@@ -64,10 +65,11 @@ export function Header() {
             />
           </div>
           <span
-            className={`font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap transition-colors ${isSolid
-              ? "text-primary group-hover:text-primary/85"
-              : "text-white drop-shadow-sm group-hover:text-white/90"
-              }`}
+            className={`font-serif text-lg sm:text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap transition-colors ${
+              isSolid
+                ? "text-primary group-hover:text-primary/85"
+                : "text-white drop-shadow-sm group-hover:text-white/90"
+            }`}
           >
             Messiah Montessori
           </span>
@@ -76,8 +78,11 @@ export function Header() {
         {/* Centered Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className={`hidden md:flex items-center gap-5 lg:gap-7 font-medium text-sm tracking-wide ${isSolid ? "text-foreground/80" : "text-white/95"
-            }`}
+          className={`hidden md:flex items-center gap-2 lg:gap-3 font-medium text-sm tracking-wide rounded-full px-2 py-1 transition-all duration-300 ${
+            isSolid
+              ? "text-foreground/80"
+              : "text-white/95 bg-white/10 backdrop-blur-md border border-white/15"
+          }`}
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(link.href);
@@ -85,22 +90,29 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1.5 whitespace-nowrap transition-colors duration-200 ${active
-                  ? isSolid
-                    ? "text-accent font-semibold"
-                    : "text-accent font-semibold drop-shadow-sm"
-                  : isSolid
-                    ? "hover:text-primary"
-                    : "hover:text-accent"
-                  }`}
+                className={`relative px-3.5 py-1.5 rounded-full whitespace-nowrap transition-colors duration-200 ${
+                  active
+                    ? isSolid
+                      ? "text-primary font-semibold"
+                      : "text-primary font-semibold"
+                    : isSolid
+                      ? "hover:text-primary hover:bg-primary/5"
+                      : "hover:text-amber-200 hover:bg-white/10"
+                }`}
               >
-                {link.label}
                 {active && (
-                  <span
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                    className={`absolute inset-0 rounded-full -z-10 ${
+                      isSolid
+                        ? "bg-accent/20 ring-1 ring-accent/40"
+                        : "bg-white/90 shadow-sm"
+                    }`}
                   />
                 )}
+                <span className="relative z-10">{link.label}</span>
               </Link>
             );
           })}
@@ -110,15 +122,18 @@ export function Header() {
         <div className="flex items-center gap-3 z-50 shrink-0">
           <Link
             href="/contact#tour"
-            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap bg-accent text-primary px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-md shadow-accent/20"
+            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap bg-accent text-primary px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-accent/90 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 shadow-md shadow-accent/25 ring-1 ring-white/40"
           >
             <span>Book a Tour</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </Link>
           <button
             type="button"
-            className={`md:hidden p-2 rounded-lg transition-colors hover:text-accent ${isSolid ? "text-foreground hover:bg-stone-100" : "text-white hover:bg-white/10"
-              }`}
+            className={`md:hidden p-2 rounded-xl backdrop-blur-md transition-colors hover:text-accent ${
+              isSolid
+                ? "text-foreground hover:bg-white/60"
+                : "text-white bg-white/10 border border-white/20 hover:bg-white/20"
+            }`}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -134,8 +149,8 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden bg-white/98 backdrop-blur-xl border-b border-stone-200 shadow-xl overflow-hidden text-foreground absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto"
+            transition={{ duration: 0.28, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="md:hidden bg-white/85 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/60 shadow-2xl overflow-hidden text-foreground absolute top-full left-0 w-full max-h-[calc(100vh-4.5rem)] overflow-y-auto"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col px-4 py-5 gap-1.5">
               {[...NAV_LINKS, ...MOBILE_EXTRA_LINKS].map((link) => {
@@ -145,10 +160,11 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`px-4 py-3 text-base font-medium rounded-xl transition-colors ${active
-                      ? "bg-primary/5 text-accent font-semibold"
-                      : "text-foreground hover:bg-stone-100/80"
-                      }`}
+                    className={`px-4 py-3 text-base font-medium rounded-2xl transition-colors ${
+                      active
+                        ? "bg-accent/15 text-primary font-semibold ring-1 ring-accent/30"
+                        : "text-foreground hover:bg-white/60"
+                    }`}
                   >
                     {link.label}
                   </Link>

@@ -135,7 +135,7 @@ export default async function ArticlePage({
           </Link>
         </div>
 
-        <article className="rounded-3xl border border-stone-200/80 bg-white p-7 shadow-[0_8px_30px_rgba(44,94,67,0.05)] sm:p-10 md:p-12">
+        <article className="glass-surface rounded-3xl p-7 sm:p-10 md:p-12">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-6 text-sm">
             <span className="rounded-full bg-primary/10 px-3.5 py-1 font-semibold text-primary">
               {article.category}

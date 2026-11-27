@@ -1,54 +1,71 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export function BackgroundBlobs() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-60">
-      {/* Top right blob - Soft Green */}
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-85"
+    >
+      {/* Top right ambient emerald glow */}
       <motion.div
-        animate={{
-          x: [0, 50, 0],
-          y: [0, 30, 0],
-          scale: [1, 1.1, 1],
-        }}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+              x: [0, 55, 0],
+              y: [0, 35, 0],
+              scale: [1, 1.12, 1],
+            }
+        }
         transition={{
-          duration: 15,
+          duration: 16,
           repeat: Infinity,
-          ease: "easeInOut"
+          ease: "easeInOut",
         }}
-        className="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-primary/10 blur-[100px]"
+        className="absolute top-[-12%] right-[-8%] w-[45vw] h-[45vw] rounded-full bg-primary/14 blur-[110px]"
       />
-      
-      {/* Bottom left blob - Warm Gold */}
+
+      {/* Bottom left warm gold glow */}
       <motion.div
-        animate={{
-          x: [0, -40, 0],
-          y: [0, -50, 0],
-          scale: [1, 1.2, 1],
-        }}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+              x: [0, -45, 0],
+              y: [0, -50, 0],
+              scale: [1, 1.18, 1],
+            }
+        }
         transition={{
           duration: 20,
           repeat: Infinity,
           ease: "easeInOut",
-          delay: 2
+          delay: 2,
         }}
-        className="absolute bottom-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent/15 blur-[120px]"
+        className="absolute bottom-[-12%] left-[-10%] w-[52vw] h-[52vw] rounded-full bg-accent/18 blur-[125px]"
       />
-      
-      {/* Center blob - Soft mix */}
+
+      {/* Mid-page soft blend */}
       <motion.div
-        animate={{
-          x: [-30, 30, -30],
-          y: [-30, 30, -30],
-        }}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : {
+              x: [-35, 35, -35],
+              y: [-25, 35, -25],
+            }
+        }
         transition={{
-          duration: 25,
+          duration: 24,
           repeat: Infinity,
           ease: "easeInOut",
-          delay: 5
+          delay: 4,
         }}
-        className="absolute top-[30%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-primary/5 blur-[80px]"
+        className="absolute top-[32%] left-[28%] w-[42vw] h-[42vw] rounded-full bg-primary/8 blur-[95px]"
       />
     </div>
   );

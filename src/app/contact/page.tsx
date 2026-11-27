@@ -94,8 +94,8 @@ export default function Contact() {
               administration team is here to assist you.
             </p>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-4 rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs">
+            <div className="space-y-5">
+              <div className="glass-surface flex items-start gap-4 rounded-2xl p-5">
                 <div className="p-3 bg-accent/15 rounded-2xl text-accent shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
@@ -107,7 +107,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs">
+              <div className="glass-surface flex items-start gap-4 rounded-2xl p-5">
                 <div className="p-3 bg-accent/15 rounded-2xl text-accent shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
@@ -139,7 +139,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs">
+              <div className="glass-surface flex items-start gap-4 rounded-2xl p-5">
                 <div className="p-3 bg-accent/15 rounded-2xl text-accent shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
@@ -156,7 +156,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs">
+              <div className="glass-surface flex items-start gap-4 rounded-2xl p-5">
                 <div className="p-3 bg-accent/15 rounded-2xl text-accent shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
@@ -168,7 +168,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-2xl bg-white border border-stone-200/80 p-5 shadow-xs">
+              <div className="glass-surface flex items-start gap-4 rounded-2xl p-5">
                 <div className="p-3 bg-accent/15 rounded-2xl text-accent shrink-0">
                   <Globe className="w-5 h-5" />
                 </div>
@@ -221,7 +221,7 @@ export default function Contact() {
         {/* Contact Form */}
         <div className="lg:col-span-7 scroll-mt-28" id="tour">
           <FadeIn delay={0.15}>
-            <div className="bg-white p-8 sm:p-10 md:p-12 rounded-3xl shadow-[0_12px_40px_rgba(44,94,67,0.06)] border border-stone-200/80">
+            <div className="glass-surface p-8 sm:p-10 md:p-12 rounded-3xl">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-accent">
                 Schedule or Inquire
               </span>

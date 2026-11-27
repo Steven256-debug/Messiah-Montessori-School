@@ -74,7 +74,7 @@ export default function Admissions() {
             <ol className="space-y-6">
               {ENROLLMENT_STEPS.map((step, idx) => (
                 <FadeIn key={step.number} delay={idx * 0.08}>
-                  <li className="grid grid-cols-1 gap-4 rounded-3xl border border-stone-200/80 bg-white p-7 sm:grid-cols-[4.5rem_1fr] sm:gap-6 sm:p-9 shadow-sm">
+                  <li className="glass-surface grid grid-cols-1 gap-4 rounded-3xl p-7 sm:grid-cols-[4.5rem_1fr] sm:gap-6 sm:p-9 hover:-translate-y-0.5 transition-transform duration-300">
                     <span className="font-serif text-3xl font-bold text-accent sm:text-4xl">
                       {step.number}
                     </span>

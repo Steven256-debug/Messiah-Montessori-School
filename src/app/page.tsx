@@ -1,7 +1,8 @@
-import Hero from "@/components/Hero";
+import Hero, { type HeroSlide } from "@/components/Hero";
 import Card from "@/components/ui/Card";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { CampusMosaicShowcase } from "@/components/home/CampusMosaicShowcase";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,6 +18,39 @@ import {
   Waves,
   Bus,
 } from "lucide-react";
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    src: "/gallery/school_group_4.jpg",
+    alt: "Messiah Montessori School students gathered on campus",
+    label: "Vibrant Student Community",
+  },
+  {
+    src: "/gallery/school_classroom_3.jpg",
+    alt: "Learners working inside a prepared Montessori classroom",
+    label: "Prepared Classrooms",
+  },
+  {
+    src: "/gallery/school_fountain_new.jpg",
+    alt: "Sunlit courtyard fountain at Messiah Montessori School",
+    label: "Manso-Antoakrom Courtyard",
+  },
+  {
+    src: "/gallery/school_mural_2.jpg",
+    alt: "Students beside the campus mural",
+    label: "Creativity & Character",
+  },
+  {
+    src: "/gallery/school_pool_edited.jpg",
+    alt: "On-campus swimming pool facility",
+    label: "Campus Swimming Pool",
+  },
+  {
+    src: "/gallery/school_bus_new.jpg",
+    alt: "Messiah Montessori School bus fleet",
+    label: "Safe School Bus Fleet",
+  },
+];
 
 export default function Home() {
   const jsonLd = {
@@ -81,20 +115,19 @@ export default function Home() {
         eyebrow="Manso-Antoakrom • Day & Boarding • Creche to JHS"
         title="Welcome to Messiah Montessori School"
         subtitle="Empowering learners to discover their God-given talents and fulfill their purpose in the global world."
-        imageUrl="/gallery/school_group_4.jpg"
-        imageAlt="Messiah Montessori School students gathered on campus"
+        images={HERO_SLIDES}
         actions={
           <>
             <Link
               href="/contact#tour"
-              className="inline-flex items-center gap-2 bg-accent text-primary px-7 py-3.5 rounded-full font-semibold text-base hover:bg-white hover:text-primary shadow-lg shadow-black/15 hover:-translate-y-0.5 transition-all duration-300"
+              className="inline-flex items-center gap-2 bg-accent text-primary px-7 py-3.5 rounded-full font-semibold text-base hover:bg-white hover:text-primary shadow-lg shadow-black/20 hover:-translate-y-0.5 transition-all duration-300 ring-1 ring-white/40"
             >
               <span>Book a Campus Tour</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/programs"
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 backdrop-blur-md text-white px-7 py-3.5 font-medium text-base hover:bg-white/20 transition-all duration-300"
+              className="glass-dark inline-flex items-center gap-2 rounded-full text-white px-7 py-3.5 font-medium text-base hover:bg-white/25 transition-all duration-300"
             >
               <span>Explore Programs</span>
             </Link>
@@ -119,20 +152,20 @@ export default function Home() {
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.15} className="lg:col-span-5">
-            <div className="rounded-3xl bg-white border border-stone-200/80 p-8 sm:p-10 shadow-[0_12px_36px_rgba(44,94,67,0.06)] relative overflow-hidden">
+          <FadeIn delay={0.12} className="lg:col-span-5">
+            <div className="glass-surface rounded-3xl p-8 sm:p-10 relative overflow-hidden">
               <div
                 aria-hidden="true"
-                className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-bl-full pointer-events-none"
+                className="absolute top-0 right-0 w-32 h-32 bg-accent/15 rounded-bl-full pointer-events-none"
               />
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary/70">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary/75">
                 Our Vision — &ldquo;Nyame mma&rdquo;
               </span>
               <blockquote className="mt-4 font-serif text-2xl sm:text-[1.65rem] text-primary italic leading-snug">
                 &ldquo;To empower learners to discover their God-given talents
                 and fulfill them.&rdquo;
               </blockquote>
-              <div className="mt-6 pt-5 border-t border-stone-100 flex items-center justify-between">
+              <div className="mt-6 pt-5 border-t border-stone-200/70 flex items-center justify-between">
                 <Link
                   href="/our-story"
                   className="group inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-primary transition-colors"
@@ -140,7 +173,7 @@ export default function Home() {
                   <span>Read Our Story</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <span className="text-xs text-stone-400 font-medium">
+                <span className="text-xs text-stone-500 font-medium">
                   Manso-Antoakrom
                 </span>
               </div>
@@ -148,9 +181,9 @@ export default function Home() {
           </FadeIn>
         </div>
 
-        {/* Stats Strip */}
-        <div className="rounded-3xl bg-white border border-stone-200/80 shadow-[0_8px_30px_rgba(44,94,67,0.05)] p-8 sm:p-10 mb-16 md:mb-24">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 md:divide-x md:divide-stone-200/80">
+        {/* Frosted Glass Stats Strip */}
+        <div className="glass-surface rounded-3xl p-8 sm:p-10 mb-16 md:mb-24">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 md:divide-x md:divide-stone-200/70">
             <FadeIn delay={0.05} className="text-center px-2">
               <div className="mx-auto w-12 h-12 bg-primary/10 text-primary rounded-2xl flex items-center justify-center mb-4">
                 <Users className="w-6 h-6" />
@@ -158,7 +191,7 @@ export default function Home() {
               <h3 className="text-3xl sm:text-4xl font-bold font-serif text-primary mb-1.5">
                 <AnimatedCounter to={200} suffix="+" />
               </h3>
-              <p className="text-stone-500 font-medium text-sm sm:text-base">
+              <p className="text-stone-600 font-medium text-sm sm:text-base">
                 Happy Students
               </p>
             </FadeIn>
@@ -169,7 +202,7 @@ export default function Home() {
               <h3 className="text-3xl sm:text-4xl font-bold font-serif text-accent mb-1.5">
                 <AnimatedCounter to={4} />
               </h3>
-              <p className="text-stone-500 font-medium text-sm sm:text-base">
+              <p className="text-stone-600 font-medium text-sm sm:text-base">
                 Academic Levels
               </p>
             </FadeIn>
@@ -180,7 +213,7 @@ export default function Home() {
               <h3 className="text-3xl sm:text-4xl font-bold font-serif text-primary mb-1.5">
                 <AnimatedCounter to={25} suffix="+" />
               </h3>
-              <p className="text-stone-500 font-medium text-sm sm:text-base">
+              <p className="text-stone-600 font-medium text-sm sm:text-base">
                 Expert Guides
               </p>
             </FadeIn>
@@ -191,7 +224,7 @@ export default function Home() {
               <h3 className="text-3xl sm:text-4xl font-bold font-serif text-accent mb-1.5">
                 <AnimatedCounter to={100} suffix="%" />
               </h3>
-              <p className="text-stone-500 font-medium text-sm sm:text-base">
+              <p className="text-stone-600 font-medium text-sm sm:text-base">
                 Commitment
               </p>
             </FadeIn>
@@ -246,7 +279,7 @@ export default function Home() {
                   (tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 bg-stone-100 rounded-full text-xs text-primary font-medium"
+                      className="px-2.5 py-1 bg-white/80 border border-stone-200/70 rounded-full text-xs text-primary font-medium"
                     >
                       {tag}
                     </span>
@@ -283,14 +316,14 @@ export default function Home() {
       </section>
 
       {/* Why MMS / Pillars Band */}
-      <section className="py-16 md:py-24 bg-white border-y border-stone-200/70">
+      <section className="py-16 md:py-24 bg-white/40 backdrop-blur-md border-y border-white/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
             {pillars.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <FadeIn key={pillar.title} delay={idx * 0.08}>
-                  <div className="h-full rounded-3xl bg-[#fafaf7] border border-stone-200/80 p-8 flex flex-col justify-between hover:border-primary/30 transition-colors">
+                  <div className="glass-surface h-full rounded-3xl p-8 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
                     <div>
                       <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
                         <Icon className="w-6 h-6" />
@@ -316,7 +349,7 @@ export default function Home() {
           </div>
 
           <FadeIn>
-            <div className="rounded-2xl bg-primary/5 border border-primary/10 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="glass-surface-subtle rounded-2xl px-6 py-5 flex flex-wrap items-center justify-between gap-4">
               <span className="text-sm font-semibold text-primary">
                 Specialized Campus Enrichment:
               </span>
@@ -339,7 +372,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Photo Mosaic Section */}
+      {/* Rotating Photo Mosaic Section */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -352,84 +385,50 @@ export default function Home() {
           </div>
           <Link
             href="/gallery"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+            className="glass-surface-subtle group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary hover:text-accent transition-colors"
           >
             <span>Open Full Gallery</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 auto-rows-[300px] md:auto-rows-[420px]">
-          <FadeIn delay={0.08} className="relative rounded-3xl overflow-hidden group shadow-md">
-            <img
-              src="/gallery/school_classroom_3.jpg"
-              alt="Engaging Montessori Classroom"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-8">
-              <div>
-                <p className="text-amber-300 text-xs uppercase tracking-widest font-semibold mb-1">
-                  Prepared Environments
-                </p>
-                <span className="text-white font-serif text-2xl font-bold drop-shadow-md">
-                  Engaging Classrooms
-                </span>
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.16} className="relative rounded-3xl overflow-hidden group shadow-md">
-            <img
-              src="/gallery/school_group_4.jpg"
-              alt="Vibrant MMS Student Community"
-              className="w-full h-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-end p-8">
-              <div>
-                <p className="text-amber-300 text-xs uppercase tracking-widest font-semibold mb-1">
-                  Nyame mma
-                </p>
-                <span className="text-white font-serif text-2xl font-bold drop-shadow-md">
-                  Vibrant Community
-                </span>
-              </div>
-            </div>
-          </FadeIn>
-        </div>
+        <CampusMosaicShowcase />
       </section>
 
       {/* Final CTA Section */}
       <section className="relative bg-primary py-20 md:py-28 px-4 sm:px-6 lg:px-8 text-white overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-accent via-transparent to-transparent pointer-events-none"
+          className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-accent via-transparent to-transparent pointer-events-none"
         />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <FadeIn>
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-4">
-              Visit Manso-Antoakrom
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold mb-6">
-              Ready to experience MMS?
-            </h2>
-            <p className="text-lg sm:text-xl text-stone-200/90 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
-              We invite you to visit our campus in Manso-Antoakrom to observe
-              our highly qualified and experienced teachers in action.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/contact#tour"
-                className="bg-accent text-primary px-8 py-4 rounded-full font-semibold text-base sm:text-lg hover:bg-white hover:text-primary hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2"
-              >
-                <span>Contact Us Today</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/admissions"
-                className="rounded-full border border-white/35 px-8 py-4 font-medium text-base sm:text-lg text-white hover:border-accent hover:text-accent transition-colors duration-300"
-              >
-                Admissions Process
-              </Link>
+            <div className="glass-dark rounded-3xl p-8 sm:p-12 md:p-14">
+              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-4">
+                Visit Manso-Antoakrom
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold mb-6">
+                Ready to experience MMS?
+              </h2>
+              <p className="text-lg sm:text-xl text-stone-200/90 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
+                We invite you to visit our campus in Manso-Antoakrom to observe
+                our highly qualified and experienced teachers in action.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/contact#tour"
+                  className="bg-accent text-primary px-8 py-4 rounded-full font-semibold text-base sm:text-lg hover:bg-white hover:text-primary hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2"
+                >
+                  <span>Contact Us Today</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/admissions"
+                  className="glass-dark rounded-full px-8 py-4 font-medium text-base sm:text-lg text-white hover:border-accent hover:text-accent transition-colors duration-300"
+                >
+                  Admissions Process
+                </Link>
+              </div>
             </div>
           </FadeIn>
         </div>
