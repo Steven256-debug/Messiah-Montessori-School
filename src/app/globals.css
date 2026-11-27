@@ -1,103 +1,36 @@
-/* Hallmark · shape: Split Studio · genre: editorial · theme: brand · redesign: full · copy: verbatim
- * paper: oklch(98.43% 0.0055 106.5) · accent: oklch(73.41% 0.1282 74.7) · display: Lora · body: Figtree · hero: Stage (/) · nav: three-part bar · footer: mast · signature: framed school courtyard photography with Arc-style scroll settle
- * axes: light/roman-serif/warm · posture: committed · contrast: pass · fold: pass · hero-review: fix · 5 findings · 5 resolved · finish-review: subagent · 8 findings · 8 resolved · gap: none · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, original site drowned school photos under dark green multiply washes and stock blobs; replaced with full-viewport Stage hero, luminous daylight photography, and Arc Optical scroll motion */
 @import "tailwindcss";
-@import "./tokens.css";
-@import "./base.css" layer(base);
 
-@layer components {
-  .mms-container {
-    width: 100%;
-    max-width: var(--container);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-  }
+:root {
+  --background: #fafaf7;
+  --foreground: #2d3748;
+  --primary: #2c5e43;
+  --accent: #d89c40;
+}
 
-  .mms-skip {
-    position: fixed;
-    left: var(--space-md);
-    top: calc(-1 * var(--space-3xl));
-    z-index: var(--z-toast);
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-pill);
-    background: var(--color-primary-deep);
-    color: var(--color-primary-ink);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-decoration: none;
-  }
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
 
-  .mms-skip:focus-visible {
-    top: var(--space-md);
-    outline-color: var(--color-focus-on-dark);
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  @keyframes mms-hero-enter {
-    from {
-      opacity: 0.01;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
 
-  .mms-hero-reveal {
-    animation: mms-hero-enter 0.72s var(--ease-reveal) backwards;
-  }
+::selection {
+  background-color: var(--accent);
+  color: white;
+}
 
-  .mms-hero-reveal-2 {
-    animation: mms-hero-enter 0.72s var(--ease-reveal) 0.08s backwards;
-  }
-
-  .mms-hero-reveal-3 {
-    animation: mms-hero-enter 0.72s var(--ease-reveal) 0.16s backwards;
-  }
-
-  @keyframes mms-gallery-scroll {
-    0% {
-      transform: translateY(0);
-    }
-    100% {
-      transform: translateY(-50%);
-    }
-  }
-
-  .mms-gallery-track {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: max-content;
-    animation: mms-gallery-scroll 52s linear infinite;
-  }
-
-  .mms-gallery-track--reverse {
-    animation-direction: reverse;
-    animation-duration: 58s;
-  }
-
-  .mms-gallery-track--slow {
-    animation-duration: 48s;
-  }
-
-  .mms-gallery-wall[data-paused="true"] .mms-gallery-track,
-  .mms-gallery-wall:hover .mms-gallery-track,
-  .mms-gallery-wall:focus-within .mms-gallery-track {
-    animation-play-state: paused;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mms-hero-reveal,
-    .mms-hero-reveal-2,
-    .mms-hero-reveal-3 {
-      animation: none;
-    }
-
-    .mms-gallery-track {
-      animation: none;
-      transform: none;
-    }
-  }
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
 }

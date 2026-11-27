@@ -1,50 +1,40 @@
 import type { Metadata } from "next";
-import { Figtree, Lora } from "next/font/google";
+import { Quicksand, Lora } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ScrollMotionProvider } from "@/components/motion/ScrollMotionProvider";
-import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
-import { ScrollToTop } from "@/components/ui/ScrollToTop";
-import { Analytics } from "@vercel/analytics/react";
+import { BackgroundBlobs } from "@/components/ui/BackgroundBlobs";
 import "./globals.css";
 
-const figtree = Figtree({
+const quicksand = Quicksand({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-figtree",
-  display: "swap",
+  variable: "--font-sans",
 });
 
 const lora = Lora({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-lora",
-  display: "swap",
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.messiahmontessorigh.com"),
+  metadataBase: new URL('https://www.messiahmontessorigh.com'),
   alternates: {
-    canonical: "./",
+    canonical: './',
   },
   title: {
     default: "Messiah Montessori School | Manso-Antoakrom",
-    template: "%s | Messiah Montessori School",
+    template: "%s | Messiah Montessori School"
   },
-  description:
-    "A nurturing, prepared-environment Montessori school in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS with Day and Boarding options.",
+  description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
   openGraph: {
     title: "Messiah Montessori School",
-    description:
-      "A nurturing Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS with Day and Boarding options.",
+    description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
     url: "https://www.messiahmontessorigh.com",
     siteName: "Messiah Montessori School",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/media/school-students-campus.webp",
+        url: "/gallery/school_group_4.jpg",
         width: 1200,
         height: 630,
         alt: "Messiah Montessori School Campus",
@@ -54,11 +44,14 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Messiah Montessori School",
-    description:
-      "A nurturing Montessori community in Manso-Antoakrom offering Creche, Nursery, Primary, and JHS.",
-    images: ["/media/school-students-campus.webp"],
+    description: "A minimalist, trust-first web presence for a growing Montessori community in Manso-Antoakrom",
+    images: ["/gallery/school_group_4.jpg"],
   },
 };
+
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
+import { Analytics } from "@vercel/analytics/react";
 
 export default function RootLayout({
   children,
@@ -67,15 +60,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${figtree.variable} ${lora.variable} flex min-h-dvh flex-col bg-paper font-body text-ink antialiased`}
-      >
-        <a className="mms-skip" href="#main">
-          Skip to content
-        </a>
-        <ScrollMotionProvider />
+      <body className={`${quicksand.variable} ${lora.variable} font-sans antialiased min-h-screen flex flex-col relative`}>
+        <BackgroundBlobs />
         <Header />
-        <main id="main" className="flex-1">
+        <main className="flex-1">
           {children}
         </main>
         <WhatsAppButton />
